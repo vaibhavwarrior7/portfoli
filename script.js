@@ -4,8 +4,8 @@
    * ========================================================================= */
   const FRAME_COUNT = 80;
   const FRAME_DIR = "frames";
-  const FRAME_EXT = "png";
-  const CACHE_BUST = "v=2";
+  const FRAME_EXT = "webp";
+  const CACHE_BUST = "v=3";
   const LERP_FACTOR = 0.10;
   const STOP_EPSILON = 0.0004;
 
@@ -277,7 +277,7 @@
   });
 
   /* =========================================================================
-   * 4. CONTACT: COPY CHIPS, TOPIC PILLS, QUICK MESSAGE FORM & LIVE IST CLOCK
+   * 4. CONTACT: COPY CHIPS, TOPIC PILLS, RECOLLECT PREFILL, WEB3FORMS & IST CLOCK
    * ========================================================================= */
   document.querySelectorAll(".copy-chip").forEach((chip) => {
     chip.addEventListener("click", () => {
@@ -296,43 +296,138 @@
 
   let selectedTopic = "Internship";
   const topicPills = document.querySelectorAll(".topic-pill");
+  const topicInput = document.getElementById("form-topic");
+  const subjectInput = document.getElementById("form-subject");
+  const messageInput = document.getElementById("contact-message");
+
+  function selectTopic(topicName) {
+    selectedTopic = topicName;
+    topicPills.forEach((p) => {
+      const isMatch = p.getAttribute("data-topic") === topicName;
+      p.classList.toggle("is-active", isMatch);
+      p.setAttribute("aria-checked", isMatch ? "true" : "false");
+    });
+    if (topicInput) topicInput.value = topicName;
+    if (subjectInput) subjectInput.value = `[${topicName}] Portfolio Message`;
+  }
+
   topicPills.forEach((pill) => {
     pill.addEventListener("click", () => {
-      topicPills.forEach((p) => p.classList.remove("is-active"));
-      pill.classList.add("is-active");
-      selectedTopic = pill.getAttribute("data-topic") || "General";
+      selectTopic(pill.getAttribute("data-topic") || "Say Hi");
     });
   });
 
+  // "Ask About Recollect" button pre-fills topic & message, scrolls to form, and focuses textarea
+  const askRecollectBtn = document.getElementById("ask-recollect-btn");
+  if (askRecollectBtn) {
+    askRecollectBtn.addEventListener("click", () => {
+      selectTopic("Recollect");
+      if (messageInput && !messageInput.value.trim()) {
+        messageInput.value =
+          "Hi Vaibhav, I'd love to learn more about Recollect — ";
+      }
+      const connectSection = document.getElementById("connect");
+      if (connectSection) {
+        connectSection.scrollIntoView({
+          behavior: prefersReducedMotion ? "auto" : "smooth",
+          block: "start",
+        });
+      }
+      setTimeout(
+        () => {
+          if (messageInput) {
+            messageInput.focus({ preventScroll: true });
+            const end = messageInput.value.length;
+            messageInput.setSelectionRange(end, end);
+          }
+        },
+        prefersReducedMotion ? 0 : 450
+      );
+    });
+  }
+
+  // Web3Forms static-site submission with validation, honeypot & success/error states
   const contactForm = document.getElementById("contact-form");
   const formStatus = document.getElementById("form-status");
+  const formSubmitBtn = document.getElementById("form-submit-btn");
+  const formSubmitLabel = document.getElementById("form-submit-label");
+  const web3KeyInput = document.getElementById("web3forms-key");
+
   if (contactForm && formStatus) {
-    contactForm.addEventListener("submit", (e) => {
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    contactForm.addEventListener("submit", async (e) => {
       e.preventDefault();
-      if (!contactForm.checkValidity()) {
-        formStatus.style.color = "#FF5166";
-        formStatus.textContent = "Please fill in all fields.";
-        contactForm.reportValidity();
-        return;
-      }
+
+      // Honeypot check (bots fill hidden checkbox)
+      const botField = contactForm.querySelector('input[name="botcheck"]');
+      if (botField && botField.checked) return;
 
       const data = new FormData(contactForm);
       const name = String(data.get("name") || "").trim();
       const email = String(data.get("email") || "").trim();
       const message = String(data.get("message") || "").trim();
 
-      const subject = encodeURIComponent(`[${selectedTopic}] Portfolio Inquiry from ${name}`);
-      const body = encodeURIComponent(
-        `Hi Vaibhav,\n\n${message}\n\n— ${name}\nReply to: ${email}`
-      );
-      window.location.href = `mailto:luhaarvaibhav50@gmail.com?subject=${subject}&body=${body}`;
+      if (name.length < 2) {
+        formStatus.style.color = "#FF5C72";
+        formStatus.textContent = "Please enter your name (at least 2 characters).";
+        document.getElementById("contact-name")?.focus();
+        return;
+      }
+      if (!emailPattern.test(email)) {
+        formStatus.style.color = "#FF5C72";
+        formStatus.textContent = "Please enter a valid email address.";
+        document.getElementById("contact-email")?.focus();
+        return;
+      }
+      if (message.length < 10) {
+        formStatus.style.color = "#FF5C72";
+        formStatus.textContent = "Please write a short message (at least 10 characters).";
+        messageInput?.focus();
+        return;
+      }
 
-      formStatus.style.color = "#34D399";
-      formStatus.textContent = "Opening your mail app…";
-      contactForm.reset();
-      setTimeout(() => {
-        formStatus.textContent = "";
-      }, 4000);
+      const accessKey = web3KeyInput ? web3KeyInput.value.trim() : "";
+      if (!accessKey || accessKey === "YOUR_WEB3FORMS_ACCESS_KEY") {
+        formStatus.style.color = "#FF9868";
+        formStatus.textContent =
+          "Form key not configured yet (TODO: paste Web3Forms access_key in index.html). You can also email luhaarvaibhav50@gmail.com directly.";
+        return;
+      }
+
+      // Ensure subject includes sender name
+      data.set("subject", `[${selectedTopic}] Message from ${name}`);
+
+      if (formSubmitBtn) formSubmitBtn.disabled = true;
+      if (formSubmitLabel) formSubmitLabel.textContent = "Sending…";
+      formStatus.style.color = "#D4D2E4";
+      formStatus.textContent = "Sending your message…";
+
+      try {
+        const res = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: { Accept: "application/json" },
+          body: data,
+        });
+        const result = await res.json();
+
+        if (res.ok && result.success) {
+          formStatus.style.color = "#4ADE80";
+          formStatus.textContent =
+            "Message sent! Thanks for reaching out — I'll get back to you soon.";
+          contactForm.reset();
+          selectTopic("Internship");
+        } else {
+          throw new Error(result.message || "Submission failed");
+        }
+      } catch (err) {
+        formStatus.style.color = "#FF5C72";
+        formStatus.textContent =
+          "Could not send right now. Please try again or email luhaarvaibhav50@gmail.com directly.";
+      } finally {
+        if (formSubmitBtn) formSubmitBtn.disabled = false;
+        if (formSubmitLabel) formSubmitLabel.textContent = "Send Message";
+      }
     });
   }
 

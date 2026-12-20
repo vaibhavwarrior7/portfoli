@@ -35,20 +35,52 @@ body {
   overflow-x: clip;
 }
 
-/* Material Symbols alignment */
-.material-symbols-outlined,
-.material-symbols-rounded,
-.material-symbols-sharp,
-.material-icons {
+/* Skip to content link (visible on keyboard focus) */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 10000;
+  padding: 10px 18px;
+  border-radius: 9999px;
+  background: #F5F4FF;
+  color: #09090B;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+  transition: top 0.18s ease;
+}
+
+.skip-link:focus-visible {
+  top: 16px;
+  outline: 2px solid #22E0F5;
+  outline-offset: 3px;
+}
+
+/* Global accessible keyboard focus indicator */
+:is(a, button, input, textarea, [tabindex]):focus-visible {
+  outline: 2px solid #22E0F5;
+  outline-offset: 3px;
+}
+
+/* Honeypot spam trap — hidden from real visitors & screen readers */
+.honeypot-field {
+  position: absolute !important;
+  left: -9999px !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* Crisp inline SVG icons (zero font-ligature fallback risk) */
+.icon-svg {
   display: inline-block;
-  width: 1em;
-  height: 1em;
-  line-height: 1 !important;
-  box-sizing: content-box;
-  overflow: hidden;
-  white-space: nowrap;
-  direction: ltr;
   vertical-align: middle;
+  flex-shrink: 0;
 }
 
 [hidden] {
@@ -409,7 +441,6 @@ body {
 /* Contact card hover lift with springy deforming bounce */
 .contact-card {
   will-change: transform;
-  transform-style: preserve-3d;
   transition:
     transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1),
     box-shadow 0.3s ease,
@@ -452,7 +483,6 @@ body {
 /* Smooth springy 3D tilt return for main glass panels */
 .surface-band {
   will-change: transform;
-  transform-style: preserve-3d;
   transition:
     transform 0.62s cubic-bezier(0.22, 1.45, 0.36, 1),
     box-shadow 0.32s ease;
@@ -764,35 +794,42 @@ textarea.form-input:focus {
   transform: translateX(-50%) scaleX(1);
 }
 
-header a.group:hover .w-9.h-9 {
-  transform: scale(1.16, 1.12) rotate(-10deg) !important;
-  box-shadow: 0 0 16px rgba(255, 81, 102, 0.42);
-}
-
-header a.group .w-9.h-9 {
+.brand-mark {
+  border-radius: 11px;
+  filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.42));
   transition:
-    transform 0.52s cubic-bezier(0.34, 1.85, 0.64, 1),
-    box-shadow 0.3s ease;
+    transform 0.5s cubic-bezier(0.34, 1.78, 0.64, 1),
+    filter 0.28s ease;
 }
 
-/* Exploration Matrix cells — bouncy hover lift & icon wobble */
-#signals article {
+header a.group:hover .brand-mark {
+  transform: translateY(-1px) scale(1.10, 1.06) rotate(-5deg);
+  filter: drop-shadow(0 8px 20px rgba(34, 224, 245, 0.28)) drop-shadow(0 0 12px rgba(255, 92, 114, 0.22));
+}
+
+header a.group:active .brand-mark {
+  transform: scale(0.94, 0.90);
+  transition-duration: 0.1s;
+}
+
+/* Focus Matrix cells — bouncy hover lift & icon wobble */
+#focus article {
   transition:
     transform 0.52s cubic-bezier(0.34, 1.65, 0.64, 1),
     background 0.25s ease;
 }
 
-#signals article:hover {
+#focus article:hover {
   transform: translateY(-4px);
   background: rgba(255, 255, 255, 0.055);
 }
 
-#signals article .w-11.h-11 {
+#focus article .w-11.h-11 {
   transition:
     transform 0.52s cubic-bezier(0.34, 1.82, 0.64, 1);
 }
 
-#signals article:hover .w-11.h-11 {
+#focus article:hover .w-11.h-11 {
   transform: scale(1.15, 1.09) rotate(8deg);
 }
 
