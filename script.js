@@ -121,12 +121,25 @@
     return 0.5;
   }
 
+  function computeLiquidOpacity(progress) {
+    // Keep hero portrait crisp (0.18 outer-edge glow), then ramp smoothly up
+    // to 0.72 as the portrait fades out — vibrant liquid color, gently softened.
+    if (progress <= 0.10) return 0.18;
+    if (progress >= 0.85) return 0.72;
+    if (progress < 0.50) return 0.18 + ((progress - 0.10) / 0.40) * 0.28;
+    return 0.46 + ((progress - 0.50) / 0.35) * 0.26;
+  }
+
   function updateSyncedUI(progress) {
     const clamped = Math.max(0, Math.min(1, progress));
     if (progressFill) {
       progressFill.style.transform = `scaleX(${clamped})`;
     }
     canvas.style.opacity = computeCanvasOpacity(clamped).toFixed(3);
+    rootStyle.setProperty(
+      "--liquid-opacity",
+      computeLiquidOpacity(clamped).toFixed(3)
+    );
     rootStyle.setProperty(
       "--scrim-opacity",
       computeScrimOpacity(clamped).toFixed(3)
@@ -342,23 +355,186 @@
   setInterval(updateLocalTime, 30000);
 
   /* =========================================================================
-   * 5. LIQUID GLASS SPECULAR SHEEN (follows cursor gently on glass surfaces)
+   * 5. LIQUID GLASS SWEEPING WAVES, 3D SPRING TILT & CURSOR GLINT
    * ========================================================================= */
+  const glassSurfaces = document.querySelectorAll(".surface-band, .contact-card");
+  const isFinePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+  glassSurfaces.forEach((surface, i) => {
+    // Inject sweeping curved glossy light wave layer inside each glass surface
+    if (!surface.querySelector(".liquid-wave-layer")) {
+      const wave = document.createElement("span");
+      wave.className = "liquid-wave-layer";
+      wave.setAttribute("aria-hidden", "true");
+      wave.style.animationDelay = `${(i * 0.7) % 5.5}s`;
+      surface.prepend(wave);
+    }
+
+    if (!prefersReducedMotion && isFinePointer) {
+      const isContactCard = surface.classList.contains("contact-card");
+      const maxTilt = isContactCard ? 7.5 : 1.8;
+      const liftY = isContactCard ? -6 : -2;
+
+      surface.addEventListener(
+        "pointermove",
+        (e) => {
+          const rect = surface.getBoundingClientRect();
+          const px = (e.clientX - rect.left) / rect.width;
+          const py = (e.clientY - rect.top) / rect.height;
+          surface.style.setProperty("--mx", `${(px * 100).toFixed(1)}%`);
+          surface.style.setProperty("--my", `${(py * 100).toFixed(1)}%`);
+
+          // Keep form steady while user is actively focused inside an input
+          if (
+            surface.querySelector("form") &&
+            surface.contains(document.activeElement) &&
+            document.activeElement.matches("input, textarea")
+          ) {
+            surface.style.transform = "";
+            return;
+          }
+
+          const rx = (0.5 - py) * 2 * maxTilt;
+          const ry = (px - 0.5) * 2 * maxTilt;
+          const scale = isContactCard ? 1.028 : 1.006;
+          surface.style.transitionDuration = "0.14s";
+          surface.style.transform = `perspective(1100px) translateY(${liftY}px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) scale(${scale})`;
+        },
+        { passive: true }
+      );
+
+      surface.addEventListener("pointerleave", () => {
+        // Springy elastic bounce back on release
+        surface.style.transitionDuration = "0.62s";
+        surface.style.transform = "";
+      });
+    }
+  });
+
+  /* =========================================================================
+   * 6. MAGNETIC DEFORMING BUTTONS + CLICK LIQUID RIPPLE
+   * ========================================================================= */
+  if (!prefersReducedMotion && isFinePointer) {
+    const magnetTargets = document.querySelectorAll(
+      ".liquid-btn-glass, .liquid-btn-accent, .liquid-btn-cyan, .copy-chip"
+    );
+
+    magnetTargets.forEach((btn) => {
+      btn.addEventListener(
+        "pointermove",
+        (e) => {
+          const rect = btn.getBoundingClientRect();
+          const dx = e.clientX - (rect.left + rect.width / 2);
+          const dy = e.clientY - (rect.top + rect.height / 2);
+          const mx = dx * 0.24;
+          const my = dy * 0.28;
+          // Subtle elastic stretch in the pull direction
+          const stretchX = 1.04 + Math.min(0.05, Math.abs(dx) / (rect.width * 10));
+          const stretchY = 1.02 - Math.min(0.04, Math.abs(dx) / (rect.width * 14));
+          btn.style.animation = "none";
+          btn.style.transitionDuration = "0.14s";
+          btn.style.transform = `translate3d(${mx.toFixed(1)}px, ${my.toFixed(1)}px, 0) scale(${stretchX.toFixed(3)}, ${stretchY.toFixed(3)})`;
+        },
+        { passive: true }
+      );
+
+      btn.addEventListener("pointerleave", () => {
+        btn.style.transitionDuration = "0.55s";
+        btn.style.transform = "";
+        btn.style.animation = "";
+      });
+    });
+  }
+
+  // Click liquid shockwave ripple on interactive surfaces
   if (!prefersReducedMotion) {
     document
-      .querySelectorAll(".surface-band, .contact-card")
-      .forEach((surface) => {
-        surface.addEventListener(
-          "pointermove",
-          (e) => {
-            const rect = surface.getBoundingClientRect();
-            const x = ((e.clientX - rect.left) / rect.width) * 100;
-            const y = ((e.clientY - rect.top) / rect.height) * 100;
-            surface.style.setProperty("--mx", `${x.toFixed(1)}%`);
-            surface.style.setProperty("--my", `${y.toFixed(1)}%`);
-          },
-          { passive: true }
-        );
+      .querySelectorAll(
+        ".liquid-btn-glass, .liquid-btn-accent, .liquid-btn-cyan, .contact-card, .topic-pill, .copy-chip"
+      )
+      .forEach((el) => {
+        el.addEventListener("pointerdown", (e) => {
+          const rect = el.getBoundingClientRect();
+          const ripple = document.createElement("span");
+          ripple.className = "liquid-ripple";
+          ripple.style.left = `${e.clientX - rect.left}px`;
+          ripple.style.top = `${e.clientY - rect.top}px`;
+          el.appendChild(ripple);
+          ripple.addEventListener("animationend", () => ripple.remove(), {
+            once: true,
+          });
+        });
       });
+  }
+
+  /* =========================================================================
+   * 7. VELOCITY-DEFORMING LIQUID CURSOR DROPLET (Desktop fine pointer only)
+   * ========================================================================= */
+  if (!prefersReducedMotion && isFinePointer) {
+    const cursor = document.createElement("div");
+    cursor.className = "liquid-cursor";
+    cursor.setAttribute("aria-hidden", "true");
+    document.body.appendChild(cursor);
+
+    let cx = window.innerWidth / 2;
+    let cy = window.innerHeight / 2;
+    let tx = cx;
+    let ty = cy;
+    let cursorRaf = null;
+
+    function animateCursor() {
+      const dx = tx - cx;
+      const dy = ty - cy;
+      cx += dx * 0.20;
+      cy += dy * 0.20;
+
+      const speed = Math.hypot(dx, dy);
+      const angle = (Math.atan2(dy, dx) * 180) / Math.PI;
+      const stretch = Math.min(0.42, speed * 0.012);
+      const sx = 1 + stretch;
+      const sy = 1 - stretch * 0.55;
+
+      cursor.style.transform = `translate3d(${cx.toFixed(1)}px, ${cy.toFixed(1)}px, 0) translate(-50%, -50%) rotate(${angle.toFixed(1)}deg) scale(${sx.toFixed(3)}, ${sy.toFixed(3)})`;
+
+      if (speed > 0.25) {
+        cursorRaf = window.requestAnimationFrame(animateCursor);
+      } else {
+        cursorRaf = null;
+      }
+    }
+
+    function kickCursor() {
+      if (cursorRaf === null) {
+        cursorRaf = window.requestAnimationFrame(animateCursor);
+      }
+    }
+
+    window.addEventListener(
+      "pointermove",
+      (e) => {
+        tx = e.clientX;
+        ty = e.clientY;
+        cursor.classList.add("is-visible");
+        kickCursor();
+      },
+      { passive: true }
+    );
+
+    window.addEventListener("pointerdown", () => cursor.classList.add("is-pressed"));
+    window.addEventListener("pointerup", () => cursor.classList.remove("is-pressed"));
+    document.addEventListener("pointerleave", () => cursor.classList.remove("is-visible"));
+
+    const hoverSelector =
+      "a, button, input, textarea, .contact-card, .skill-pill, .topic-pill";
+    document.addEventListener("pointerover", (e) => {
+      if (e.target.closest(hoverSelector)) {
+        cursor.classList.add("is-hovering");
+      }
+    });
+    document.addEventListener("pointerout", (e) => {
+      if (e.target.closest(hoverSelector)) {
+        cursor.classList.remove("is-hovering");
+      }
+    });
   }
 })();
