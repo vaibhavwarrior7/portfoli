@@ -6,7 +6,11 @@
   const FRAME_DIR = "frames";
   const FRAME_EXT = "webp";
   const CACHE_BUST = "v=3";
-  const LERP_FACTOR = 0.10;
+  const isMobileDevice =
+    window.innerWidth <= 768 ||
+    window.matchMedia("(hover: none) and (pointer: coarse)").matches;
+  const FRAME_STRIDE = isMobileDevice ? 2 : 1;
+  const LERP_FACTOR = isMobileDevice ? 0.18 : 0.10;
   const STOP_EPSILON = 0.0004;
 
   const canvas = document.getElementById("frame-canvas");
@@ -33,11 +37,22 @@
     return `${FRAME_DIR}/frame_${num}.${FRAME_EXT}?${CACHE_BUST}`;
   }
 
-  function resizeCanvas() {
-    const isMobileViewport = window.innerWidth <= 768;
-    const dpr = isMobileViewport ? 1 : Math.min(window.devicePixelRatio || 1, 2);
-    viewWidth = window.innerWidth;
-    viewHeight = window.innerHeight;
+  function resizeCanvas(force = false) {
+    const newWidth = window.innerWidth;
+    const newHeight = window.innerHeight;
+    // Ignore tiny vertical resizes from mobile browser address bar show/hide (stops scroll jitter!)
+    if (
+      !force &&
+      isMobileDevice &&
+      newWidth === viewWidth &&
+      Math.abs(newHeight - viewHeight) < 160
+    ) {
+      return;
+    }
+
+    const dpr = isMobileDevice ? 1 : Math.min(window.devicePixelRatio || 1, 2);
+    viewWidth = newWidth;
+    viewHeight = newHeight;
     canvas.width = Math.round(viewWidth * dpr);
     canvas.height = Math.round(viewHeight * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -187,22 +202,36 @@
     }
   }
 
-  function preloadFrame(index) {
+  function preloadFrame(index, onDone) {
+    if (frames[index]) {
+      if (onDone) onDone();
+      return;
+    }
     const img = new Image();
     img.decoding = "async";
     frames[index] = img;
 
+    let finished = false;
+    const complete = () => {
+      if (finished) return;
+      finished = true;
+      if (onDone) onDone();
+    };
+
     const onReady = () => {
-      if (loaded[index]) return;
-      loaded[index] = true;
-      const wanted = progressToIndex(currentProgress);
-      if (index === wanted || lastDrawnIndex === -1) {
-        lastDrawnIndex = -1;
-        renderFrame(wanted);
+      if (!loaded[index]) {
+        loaded[index] = true;
+        const wanted = progressToIndex(currentProgress);
+        if (index === wanted || lastDrawnIndex === -1) {
+          lastDrawnIndex = -1;
+          renderFrame(wanted);
+        }
       }
+      complete();
     };
 
     img.addEventListener("load", onReady, { once: true });
+    img.addEventListener("error", complete, { once: true });
     img.src = framePath(index);
 
     if (img.complete && img.naturalWidth > 0) {
@@ -211,9 +240,33 @@
   }
 
   function preloadAll() {
+    // Load frame 0 immediately for instant first paint
     preloadFrame(0);
-    for (let i = 1; i < FRAME_COUNT; i++) {
-      preloadFrame(i);
+
+    // Build queue: every 2nd frame on mobile (cuts decoded RAM in half), every frame on desktop
+    const queue = [];
+    for (let i = FRAME_STRIDE; i < FRAME_COUNT; i += FRAME_STRIDE) {
+      queue.push(i);
+    }
+    if (queue[queue.length - 1] !== FRAME_COUNT - 1) {
+      queue.push(FRAME_COUNT - 1);
+    }
+
+    if (!isMobileDevice) {
+      queue.forEach((idx) => preloadFrame(idx));
+      return;
+    }
+
+    // Mobile: limit concurrent fetches/decodes to 4 so scrolling stays smooth from frame 0
+    let cursor = 0;
+    const CONCURRENCY = 4;
+    function pump() {
+      if (cursor >= queue.length) return;
+      const nextIndex = queue[cursor++];
+      preloadFrame(nextIndex, pump);
+    }
+    for (let w = 0; w < CONCURRENCY; w++) {
+      pump();
     }
   }
 
@@ -221,13 +274,13 @@
   window.addEventListener(
     "resize",
     () => {
-      resizeCanvas();
+      resizeCanvas(false);
       updateTargetProgress();
     },
     { passive: true }
   );
 
-  resizeCanvas();
+  resizeCanvas(true);
   updateTargetProgress();
   preloadAll();
 

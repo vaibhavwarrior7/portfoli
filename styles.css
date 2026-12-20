@@ -96,10 +96,11 @@ body {
   z-index: 0;
   width: 100%;
   height: 100vh;
-  height: 100dvh;
+  height: 100lvh;
   pointer-events: none;
   background-color: var(--bg);
   overflow: hidden;
+  transform: translateZ(0);
 }
 
 #frame-canvas {
@@ -985,38 +986,51 @@ main section:nth-of-type(2) .surface-band > div:not(.liquid-wave-layer):hover {
 }
 
 /* =========================================================================
- * Mobile GPU Performance Tier (keeps full liquid look silky at 60fps)
+ * Mobile GPU Performance Tier (zero jitter, pure compositor 60fps on phones)
  * ========================================================================= */
 @media (max-width: 768px), (hover: none) {
-  :root {
-    --glass-blur: 10px;
-    --glass-sat: 135%;
-  }
-
-  /* Huge CPU/GPU win: replace per-card SVG turbulence filter with smooth static sheen */
+  /* Kill per-card SVG turbulence filter on mobile */
   .surface-band::before,
   .contact-card::before {
     filter: none !important;
     animation: none !important;
     inset: 0;
-    opacity: 0.55;
+    opacity: 0.45;
   }
 
-  /* Static iridescent border rim instead of repainting conic masks every frame */
+  /* Static crisp iridescent border rim (no continuous mask repaints) */
   .surface-band::after,
   .contact-card::after {
     animation: none !important;
     opacity: 0.55;
   }
 
-  /* Skip extra continuous wave sweep layers on mobile */
+  /* Skip extra continuous wave sweep layers */
   .liquid-wave-layer {
     display: none !important;
   }
 
-  /* Lighter, smoother ambient liquid field (3 gentle blobs, lower blur radius) */
+  /* Pure GPU-composited ambient glow — no blend mode, no blur repaint, no border-radius morph */
   .liquid-ambient {
-    filter: blur(46px) saturate(125%);
+    filter: none;
+    mix-blend-mode: normal;
+  }
+
+  .liquid-blob {
+    animation: none !important;
+    border-radius: 50%;
+  }
+
+  .blob-1 {
+    background: radial-gradient(circle, rgba(255, 86, 108, 0.30) 0%, transparent 68%);
+  }
+
+  .blob-2 {
+    background: radial-gradient(circle, rgba(24, 212, 238, 0.28) 0%, transparent 68%);
+  }
+
+  .blob-3 {
+    background: radial-gradient(circle, rgba(188, 136, 246, 0.24) 0%, transparent 68%);
   }
 
   .blob-4,
@@ -1024,23 +1038,41 @@ main section:nth-of-type(2) .surface-band > div:not(.liquid-wave-layer):hover {
     display: none;
   }
 
-  /* Slightly denser frosted base compensates for lighter blur radius */
+  /* Remove heavy per-card backdrop-filter readbacks on mobile (big Android/iOS GPU win).
+     Rich 92% dark frosted gradient looks virtually identical with zero scroll lag. */
   .surface-band,
   .contact-card {
     background: linear-gradient(
-      135deg,
-      rgba(16, 16, 24, 0.90) 0%,
-      rgba(10, 10, 16, 0.93) 48%,
-      rgba(14, 14, 22, 0.90) 100%
+      140deg,
+      rgba(20, 20, 30, 0.90) 0%,
+      rgba(11, 11, 18, 0.94) 50%,
+      rgba(16, 16, 26, 0.90) 100%
     );
-    backdrop-filter: blur(10px) saturate(135%);
-    -webkit-backdrop-filter: blur(10px) saturate(135%);
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    will-change: auto;
   }
 
-  .site-header.is-scrolled,
+  .surface-band-ruby {
+    background: linear-gradient(
+      135deg,
+      rgba(116, 22, 42, 0.92) 0%,
+      rgba(72, 14, 30, 0.95) 50%,
+      rgba(56, 28, 78, 0.92) 100%
+    );
+  }
+
+  /* Keep subtle frosted feel only on header; solid smooth glass on footer */
+  .site-header.is-scrolled {
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    background: rgba(10, 10, 18, 0.84);
+  }
+
   .liquid-footer {
-    backdrop-filter: blur(10px) saturate(140%);
-    -webkit-backdrop-filter: blur(10px) saturate(140%);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: rgba(10, 10, 18, 0.92);
   }
 
   .liquid-btn-glass,
@@ -1054,6 +1086,11 @@ main section:nth-of-type(2) .surface-band > div:not(.liquid-wave-layer):hover {
   textarea.form-input {
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
+  }
+
+  /* Disable continuous decorative pulse/equalizer animations off the main compositor path */
+  .reveal {
+    transition-duration: 0.45s;
   }
 }
 
