@@ -1,0 +1,328 @@
+:root {
+  color-scheme: dark;
+  --bg: #000000;
+  --scrim-opacity: 0;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  width: 100%;
+  background-color: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  width: 100%;
+  background-color: var(--bg);
+  overflow-x: clip;
+}
+
+/* Material Symbols alignment */
+.material-symbols-outlined,
+.material-symbols-rounded,
+.material-symbols-sharp,
+.material-icons {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* =========================================================================
+ * Fixed Scroll-Synced Portrait Canvas — Center is always crisp & clear
+ * ========================================================================= */
+.bg-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  pointer-events: none;
+  background-color: var(--bg);
+  overflow: hidden;
+}
+
+#frame-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 1;
+  will-change: opacity;
+}
+
+/* Dynamic scrim: 0 in hero & closing so face is 100% vivid; gentle during middle content */
+.bg-scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: var(--scrim-opacity);
+  background: radial-gradient(
+    ellipse 62% 72% at 50% 42%,
+    rgba(0, 0, 0, 0.14) 0%,
+    rgba(0, 0, 0, 0.48) 68%,
+    rgba(0, 0, 0, 0.72) 100%
+  );
+  will-change: opacity;
+}
+
+/* =========================================================================
+ * Minimal Header
+ * ========================================================================= */
+.site-header {
+  background-color: rgba(0, 0, 0, 0);
+  border-bottom: 1px solid rgba(255, 255, 255, 0);
+  transition: background-color 0.25s ease, border-color 0.25s ease, backdrop-filter 0.25s ease;
+}
+
+.site-header.is-scrolled {
+  background-color: rgba(6, 6, 10, 0.72);
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.nav-link {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: rgba(244, 243, 255, 0.72);
+  transition: color 0.18s ease;
+}
+
+.nav-link:hover {
+  color: #ffffff;
+}
+
+/* Hairline progress bar synced to exact canvas lerp progress */
+.scroll-progress-bar {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 1.5px;
+  background: rgba(255, 255, 255, 0.05);
+  overflow: hidden;
+}
+
+#scroll-progress-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, #FF5166 0%, #FF8C58 48%, #00DAF3 100%);
+  will-change: transform;
+}
+
+/* =========================================================================
+ * Refined Surface Panels (Clean Hairlines, Dark Translucent Glass)
+ * ========================================================================= */
+.surface-band {
+  background-color: rgba(11, 11, 18, 0.76);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+}
+
+/* Hero text shadow only for crisp edge legibility without any box */
+.hero-title {
+  text-shadow: 0 10px 40px rgba(0, 0, 0, 0.65);
+}
+
+/* Filter Tabs */
+.filter-btn {
+  padding: 7px 16px;
+  border-radius: 9999px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(12, 12, 18, 0.65);
+  color: rgba(244, 243, 255, 0.72);
+  backdrop-filter: blur(10px);
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.filter-btn:hover {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.filter-btn.is-active {
+  background: #FF5166;
+  border-color: #FF5166;
+  color: #2B0008;
+}
+
+/* Skill Pill */
+.skill-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  border-width: 1px;
+  border-style: solid;
+  background-color: rgba(255, 255, 255, 0.03);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+/* Scroll Cue Line */
+@keyframes scrollCue {
+  0% { transform: scaleX(0.2); transform-origin: left; opacity: 0.4; }
+  50% { transform: scaleX(1); transform-origin: left; opacity: 1; }
+  100% { transform: scaleX(0.2); transform-origin: right; opacity: 0.4; }
+}
+
+.scroll-cue-line {
+  display: inline-block;
+  width: 28px;
+  height: 1px;
+  background: #FF5166;
+  animation: scrollCue 2.4s ease-in-out infinite;
+}
+
+/* Status Pulse */
+@keyframes pulseRing {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.6); }
+  50% { box-shadow: 0 0 0 6px rgba(52, 211, 153, 0); }
+}
+
+.pulse-dot {
+  animation: pulseRing 2.2s ease-in-out infinite;
+}
+
+/* Signal Bars */
+@keyframes barBeat {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(0.5); }
+}
+
+.signal-bars span {
+  transform-origin: bottom center;
+  animation: barBeat 1.8s ease-in-out infinite;
+}
+.signal-bars span:nth-child(2) { animation-delay: 0.2s; }
+.signal-bars span:nth-child(3) { animation-delay: 0.45s; }
+.signal-bars span:nth-child(4) { animation-delay: 0.15s; }
+.signal-bars span:nth-child(5) { animation-delay: 0.35s; }
+
+/* Scroll Reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.7s cubic-bezier(0.2, 0, 0, 1),
+    transform 0.7s cubic-bezier(0.2, 0, 0, 1);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Contact Platform Cards */
+.contact-card {
+  background-color: rgba(11, 11, 18, 0.72);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+}
+
+.contact-card:hover {
+  transform: translateY(-2px);
+}
+
+.copy-chip {
+  cursor: pointer;
+}
+
+/* Contact Form Inputs */
+.form-input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background-color: rgba(255, 255, 255, 0.04);
+  color: #F4F3FF;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.form-input::placeholder {
+  color: rgba(184, 182, 202, 0.5);
+}
+
+.form-input:focus {
+  border-color: #00DAF3;
+  background-color: rgba(255, 255, 255, 0.07);
+}
+
+/* Topic Selector Pills */
+.topic-pill {
+  padding: 6px 13px;
+  border-radius: 9999px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  font-weight: 500;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.03);
+  color: rgba(244, 243, 255, 0.72);
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.topic-pill:hover {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.32);
+}
+
+.topic-pill.is-active {
+  background: rgba(0, 218, 243, 0.16);
+  border-color: #00DAF3;
+  color: #00DAF3;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .scroll-cue-line,
+  .pulse-dot,
+  .signal-bars span {
+    animation: none;
+  }
+}
