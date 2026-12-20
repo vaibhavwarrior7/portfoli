@@ -2,6 +2,16 @@
   color-scheme: dark;
   --bg: #000000;
   --scrim-opacity: 0;
+  --glass-blur: 26px;
+  --glass-sat: 165%;
+  --glass-border: rgba(255, 255, 255, 0.14);
+  --glass-highlight: rgba(255, 255, 255, 0.24);
+  --glass-shadow:
+    0 24px 64px rgba(0, 0, 0, 0.48),
+    0 2px 12px rgba(0, 0, 0, 0.30),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.04),
+    inset 1px 0 0 rgba(255, 255, 255, 0.08);
 }
 
 *,
@@ -68,35 +78,42 @@ body {
   will-change: opacity;
 }
 
-/* Dynamic scrim: 0 in hero & closing so face is 100% vivid; gentle during middle content */
+/* Dynamic scrim: 0 in hero so face stays vivid; gentle during middle bands */
 .bg-scrim {
   position: absolute;
   inset: 0;
   pointer-events: none;
   opacity: var(--scrim-opacity);
   background: radial-gradient(
-    ellipse 62% 72% at 50% 42%,
-    rgba(0, 0, 0, 0.14) 0%,
-    rgba(0, 0, 0, 0.48) 68%,
+    ellipse 64% 72% at 50% 42%,
+    rgba(0, 0, 0, 0.12) 0%,
+    rgba(0, 0, 0, 0.44) 68%,
     rgba(0, 0, 0, 0.72) 100%
   );
   will-change: opacity;
 }
 
 /* =========================================================================
- * Minimal Header
+ * Liquid Glass Header
  * ========================================================================= */
 .site-header {
   background-color: rgba(0, 0, 0, 0);
   border-bottom: 1px solid rgba(255, 255, 255, 0);
-  transition: background-color 0.25s ease, border-color 0.25s ease, backdrop-filter 0.25s ease;
+  transition: background 0.3s ease, border-color 0.3s ease, backdrop-filter 0.3s ease, box-shadow 0.3s ease;
 }
 
 .site-header.is-scrolled {
-  background-color: rgba(6, 6, 10, 0.72);
-  border-bottom-color: rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: linear-gradient(
+    180deg,
+    rgba(22, 22, 34, 0.52) 0%,
+    rgba(10, 10, 18, 0.38) 100%
+  );
+  border-bottom-color: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  box-shadow:
+    0 12px 36px rgba(0, 0, 0, 0.38),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.06);
 }
 
 .nav-link {
@@ -104,21 +121,22 @@ body {
   font-size: 13px;
   font-weight: 500;
   letter-spacing: 0.01em;
-  color: rgba(244, 243, 255, 0.72);
-  transition: color 0.18s ease;
+  color: rgba(244, 243, 255, 0.76);
+  transition: color 0.18s ease, text-shadow 0.18s ease;
 }
 
 .nav-link:hover {
   color: #ffffff;
+  text-shadow: 0 0 18px rgba(255, 255, 255, 0.35);
 }
 
-/* Hairline progress bar synced to exact canvas lerp progress */
+/* Hairline liquid progress bar synced to exact canvas lerp progress */
 .scroll-progress-bar {
   position: absolute;
   inset-inline: 0;
   bottom: 0;
   height: 1.5px;
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(255, 255, 255, 0.06);
   overflow: hidden;
 }
 
@@ -129,23 +147,172 @@ body {
   transform-origin: left center;
   transform: scaleX(0);
   background: linear-gradient(90deg, #FF5166 0%, #FF8C58 48%, #00DAF3 100%);
+  box-shadow: 0 0 12px rgba(0, 218, 243, 0.55);
   will-change: transform;
 }
 
 /* =========================================================================
- * Refined Surface Panels (Clean Hairlines, Dark Translucent Glass)
+ * Liquid Frosted Glass Panels (Multi-layer refraction + specular rim + sheen)
  * ========================================================================= */
 .surface-band {
-  background-color: rgba(11, 11, 18, 0.76);
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.095) 0%,
+    rgba(255, 255, 255, 0.032) 38%,
+    rgba(12, 12, 22, 0.44) 100%
+  );
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+  box-shadow: var(--glass-shadow);
+}
+
+.surface-band::before,
+.contact-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(
+      420px circle at var(--mx, 50%) var(--my, -15%),
+      rgba(255, 255, 255, 0.13) 0%,
+      rgba(255, 255, 255, 0.03) 34%,
+      transparent 68%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.07) 0%,
+      transparent 28%
+    );
+  opacity: 0.85;
+  transition: opacity 0.35s ease;
+}
+
+.surface-band > *,
+.contact-card > * {
+  position: relative;
+  z-index: 1;
 }
 
 /* Hero text shadow only for crisp edge legibility without any box */
 .hero-title {
-  text-shadow: 0 10px 40px rgba(0, 0, 0, 0.65);
+  text-shadow: 0 12px 44px rgba(0, 0, 0, 0.72);
+}
+
+/* Contact Platform Liquid Glass Cards */
+.contact-card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.09) 0%,
+    rgba(255, 255, 255, 0.025) 42%,
+    rgba(12, 12, 20, 0.42) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  box-shadow:
+    0 16px 40px rgba(0, 0, 0, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.20),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.04);
+  transition:
+    transform 0.25s cubic-bezier(0.2, 0, 0, 1),
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    background 0.25s ease;
+}
+
+.contact-card:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 24px 52px rgba(0, 0, 0, 0.48),
+    inset 0 1px 0 rgba(255, 255, 255, 0.30),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.copy-chip {
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+/* Liquid Glass Form Inputs */
+.form-input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.07) 0%,
+    rgba(255, 255, 255, 0.03) 100%
+  );
+  color: #F4F3FF;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 14px;
+  outline: none;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-input::placeholder {
+  color: rgba(184, 182, 202, 0.52);
+}
+
+.form-input:focus {
+  border-color: rgba(0, 218, 243, 0.72);
+  background: rgba(255, 255, 255, 0.09);
+  box-shadow:
+    0 0 0 3px rgba(0, 218, 243, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+/* Topic Selector Liquid Pills */
+.topic-pill {
+  padding: 6px 13px;
+  border-radius: 9999px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  font-weight: 500;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.07) 0%,
+    rgba(255, 255, 255, 0.025) 100%
+  );
+  color: rgba(244, 243, 255, 0.76);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.topic-pill:hover {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.34);
+}
+
+.topic-pill.is-active {
+  background: linear-gradient(
+    145deg,
+    rgba(0, 218, 243, 0.28) 0%,
+    rgba(0, 218, 243, 0.10) 100%
+  );
+  border-color: rgba(0, 218, 243, 0.78);
+  color: #00DAF3;
+  box-shadow:
+    0 6px 18px rgba(0, 218, 243, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
 }
 
 /* Filter Tabs */
@@ -158,16 +325,18 @@ body {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(12, 12, 18, 0.65);
-  color: rgba(244, 243, 255, 0.72);
-  backdrop-filter: blur(10px);
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(244, 243, 255, 0.76);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
   cursor: pointer;
   transition: all 0.18s ease;
 }
 
 .filter-btn:hover {
   color: #ffffff;
-  border-color: rgba(255, 255, 255, 0.35);
+  border-color: rgba(255, 255, 255, 0.36);
 }
 
 .filter-btn.is-active {
@@ -176,7 +345,7 @@ body {
   color: #2B0008;
 }
 
-/* Skill Pill */
+/* Liquid Glass Skill Pill */
 .skill-pill {
   display: inline-flex;
   align-items: center;
@@ -184,7 +353,14 @@ body {
   border-radius: 9999px;
   border-width: 1px;
   border-style: solid;
-  background-color: rgba(255, 255, 255, 0.03);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.08) 0%,
+    rgba(255, 255, 255, 0.025) 100%
+  );
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
   font-family: "JetBrains Mono", monospace;
   font-size: 11px;
   font-weight: 500;
@@ -246,68 +422,16 @@ body {
   transform: translateY(0);
 }
 
-/* Contact Platform Cards */
-.contact-card {
-  background-color: rgba(11, 11, 18, 0.72);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
-}
-
-.contact-card:hover {
-  transform: translateY(-2px);
-}
-
-.copy-chip {
-  cursor: pointer;
-}
-
-/* Contact Form Inputs */
-.form-input {
-  width: 100%;
-  padding: 12px 14px;
-  border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background-color: rgba(255, 255, 255, 0.04);
-  color: #F4F3FF;
-  font-family: "Plus Jakarta Sans", sans-serif;
-  font-size: 14px;
-  outline: none;
-  transition: border-color 0.18s ease, background-color 0.18s ease;
-}
-
-.form-input::placeholder {
-  color: rgba(184, 182, 202, 0.5);
-}
-
-.form-input:focus {
-  border-color: #00DAF3;
-  background-color: rgba(255, 255, 255, 0.07);
-}
-
-/* Topic Selector Pills */
-.topic-pill {
-  padding: 6px 13px;
-  border-radius: 9999px;
-  font-family: "JetBrains Mono", monospace;
-  font-size: 11px;
-  font-weight: 500;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(255, 255, 255, 0.03);
-  color: rgba(244, 243, 255, 0.72);
-  cursor: pointer;
-  transition: all 0.18s ease;
-}
-
-.topic-pill:hover {
-  color: #ffffff;
-  border-color: rgba(255, 255, 255, 0.32);
-}
-
-.topic-pill.is-active {
-  background: rgba(0, 218, 243, 0.16);
-  border-color: #00DAF3;
-  color: #00DAF3;
+/* Footer frosted glass finish */
+footer {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.05) 0%,
+    rgba(8, 8, 14, 0.55) 100%
+  ) !important;
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
 }
 
 /* Reduced motion */

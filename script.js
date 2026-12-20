@@ -340,4 +340,25 @@
   }
   updateLocalTime();
   setInterval(updateLocalTime, 30000);
+
+  /* =========================================================================
+   * 5. LIQUID GLASS SPECULAR SHEEN (follows cursor gently on glass surfaces)
+   * ========================================================================= */
+  if (!prefersReducedMotion) {
+    document
+      .querySelectorAll(".surface-band, .contact-card")
+      .forEach((surface) => {
+        surface.addEventListener(
+          "pointermove",
+          (e) => {
+            const rect = surface.getBoundingClientRect();
+            const x = ((e.clientX - rect.left) / rect.width) * 100;
+            const y = ((e.clientY - rect.top) / rect.height) * 100;
+            surface.style.setProperty("--mx", `${x.toFixed(1)}%`);
+            surface.style.setProperty("--my", `${y.toFixed(1)}%`);
+          },
+          { passive: true }
+        );
+      });
+  }
 })();
