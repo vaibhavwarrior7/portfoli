@@ -34,7 +34,8 @@
   }
 
   function resizeCanvas() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const isMobileViewport = window.innerWidth <= 768;
+    const dpr = isMobileViewport ? 1 : Math.min(window.devicePixelRatio || 1, 2);
     viewWidth = window.innerWidth;
     viewHeight = window.innerHeight;
     canvas.width = Math.round(viewWidth * dpr);

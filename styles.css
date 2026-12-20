@@ -10,8 +10,8 @@
   --bg: #000000;
   --scrim-opacity: 0;
   --liquid-opacity: 0.20;
-  --glass-blur: 44px;
-  --glass-sat: 190%;
+  --glass-blur: 48px;
+  --glass-sat: 160%;
 }
 
 *,
@@ -321,17 +321,16 @@ body {
 .contact-card {
   position: relative;
   overflow: hidden;
-  isolation: isolate;
-  /* Thick frosted translucent glass so the portrait behind is diffused out while liquid sheen & color stay alive */
+  /* Heavy smoked translucent glass: lets only a subtle whisper of light pass through */
   background: linear-gradient(
     135deg,
-    rgba(22, 22, 34, 0.68) 0%,
-    rgba(12, 12, 20, 0.74) 48%,
-    rgba(18, 18, 30, 0.66) 100%
+    rgba(16, 16, 24, 0.86) 0%,
+    rgba(10, 10, 16, 0.91) 48%,
+    rgba(14, 14, 22, 0.87) 100%
   );
-  border: 1px solid rgba(255, 255, 255, 0.20);
-  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat)) brightness(1.04);
-  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat)) brightness(1.04);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
   box-shadow:
     0 24px 64px rgba(0, 0, 0, 0.35),
     0 2px 12px rgba(0, 0, 0, 0.18),
@@ -424,13 +423,13 @@ body {
 }
 
 /* Molten Ruby Liquid Glass variant for the Manifesto quote card */
-/* Molten Ruby Frosted Liquid Glass variant for the Manifesto quote card */
+/* Molten Ruby Heavy Translucent Glass variant for the Manifesto quote card */
 .surface-band-ruby {
   background: linear-gradient(
     135deg,
-    rgba(150, 32, 54, 0.66) 0%,
-    rgba(96, 18, 38, 0.72) 50%,
-    rgba(72, 36, 98, 0.66) 100%
+    rgba(116, 22, 42, 0.86) 0%,
+    rgba(72, 14, 30, 0.90) 50%,
+    rgba(56, 28, 78, 0.86) 100%
   );
   box-shadow:
     0 28px 72px rgba(220, 32, 74, 0.18),
@@ -983,6 +982,79 @@ main section:nth-of-type(2) .surface-band > div:not(.liquid-wave-layer):hover {
   backdrop-filter: blur(18px) saturate(230%) brightness(1.08);
   -webkit-backdrop-filter: blur(18px) saturate(230%) brightness(1.08);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34);
+}
+
+/* =========================================================================
+ * Mobile GPU Performance Tier (keeps full liquid look silky at 60fps)
+ * ========================================================================= */
+@media (max-width: 768px), (hover: none) {
+  :root {
+    --glass-blur: 10px;
+    --glass-sat: 135%;
+  }
+
+  /* Huge CPU/GPU win: replace per-card SVG turbulence filter with smooth static sheen */
+  .surface-band::before,
+  .contact-card::before {
+    filter: none !important;
+    animation: none !important;
+    inset: 0;
+    opacity: 0.55;
+  }
+
+  /* Static iridescent border rim instead of repainting conic masks every frame */
+  .surface-band::after,
+  .contact-card::after {
+    animation: none !important;
+    opacity: 0.55;
+  }
+
+  /* Skip extra continuous wave sweep layers on mobile */
+  .liquid-wave-layer {
+    display: none !important;
+  }
+
+  /* Lighter, smoother ambient liquid field (3 gentle blobs, lower blur radius) */
+  .liquid-ambient {
+    filter: blur(46px) saturate(125%);
+  }
+
+  .blob-4,
+  .blob-5 {
+    display: none;
+  }
+
+  /* Slightly denser frosted base compensates for lighter blur radius */
+  .surface-band,
+  .contact-card {
+    background: linear-gradient(
+      135deg,
+      rgba(16, 16, 24, 0.90) 0%,
+      rgba(10, 10, 16, 0.93) 48%,
+      rgba(14, 14, 22, 0.90) 100%
+    );
+    backdrop-filter: blur(10px) saturate(135%);
+    -webkit-backdrop-filter: blur(10px) saturate(135%);
+  }
+
+  .site-header.is-scrolled,
+  .liquid-footer {
+    backdrop-filter: blur(10px) saturate(140%);
+    -webkit-backdrop-filter: blur(10px) saturate(140%);
+  }
+
+  .liquid-btn-glass,
+  .liquid-btn-accent,
+  .liquid-btn-cyan,
+  .liquid-pill,
+  .copy-chip,
+  .topic-pill,
+  .skill-pill,
+  input.form-input,
+  textarea.form-input {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
 }
 
 /* Reduced motion */
