@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Focus — Vaibhav Luhar | Computer Engineering Student</title>
+  <meta name="description" content="What Vaibhav Luhar focuses on as a first-year Computer Engineering student at PDEU: C, C++, Java, Web Development, and AI foundations." />
+  <meta name="theme-color" content="#050507" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'primary': '#FF5C72',
+            'secondary': '#FF9868',
+            'tertiary': '#22E0F5',
+            'accent-violet': '#CBA0FF',
+            'success': '#4ADE80',
+            'on-surface': '#F5F4FF',
+            'on-surface-variant': '#D4D2E4',
+          },
+          fontFamily: {
+            'display': ['"Syne"', 'system-ui', 'sans-serif'],
+            'editorial': ['"Instrument Serif"', 'Georgia', 'serif'],
+            'headline': ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            'body': ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            'label': ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="bg-[#050507] text-on-surface font-body antialiased selection:bg-primary selection:text-white">
+
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <div class="page-backdrop" aria-hidden="true"></div>
+
+  <div class="relative z-10 flex flex-col min-h-screen">
+
+    <header id="site-header" class="site-header is-solid fixed top-0 inset-x-0 z-50">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-6 md:px-10 h-[72px] flex items-center justify-between gap-3">
+        <a href="index.html" class="flex items-center gap-2.5 sm:gap-3 group shrink-0" aria-label="Vaibhav Luhar home">
+          <span class="brand-mark inline-flex items-center justify-center w-10 h-10 shrink-0" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="40" height="40" class="w-10 h-10 block">
+              <defs>
+                <linearGradient id="nav-vl-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#191926" /><stop offset="100%" stop-color="#05050A" /></linearGradient>
+                <linearGradient id="nav-vl-rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FF5C72" stop-opacity="0.72" /><stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.34" /><stop offset="100%" stop-color="#22E0F5" stop-opacity="0.72" /></linearGradient>
+                <linearGradient id="nav-vl-l-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FF5C72" /><stop offset="55%" stop-color="#E56E9E" /><stop offset="100%" stop-color="#22E0F5" /></linearGradient>
+              </defs>
+              <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#nav-vl-bg)" stroke="url(#nav-vl-rim)" stroke-width="1.6" />
+              <polygon points="10,18.5 16.7,18.5 22.6,39.2 28.1,18.5 32.1,18.5 24.5,45.5 19,45.5" fill="#F5F4FF" />
+              <polygon points="37.4,18.5 43.8,18.5 43.8,40.4 55,40.4 52.6,45.5 37.4,45.5" fill="url(#nav-vl-l-grad)" />
+            </svg>
+          </span>
+          <div class="flex flex-col leading-tight">
+            <span class="font-headline text-sm font-semibold text-on-surface tracking-tight whitespace-nowrap">Vaibhav Luhar</span>
+            <span class="font-label text-[10px] text-on-surface-variant uppercase tracking-[0.14em] whitespace-nowrap">PDEU • India</span>
+          </div>
+        </a>
+
+        <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-5 lg:gap-8">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="focus.html" class="nav-link is-active" aria-current="page">Focus</a>
+          <a href="recollect.html" class="nav-link">Recollect</a>
+          <a href="skills.html" class="nav-link">Skills</a>
+          <a href="contact.html" class="nav-link">Contact</a>
+        </nav>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <a href="resume.pdf" download="Vaibhav_Luhar_Resume.pdf" class="liquid-btn-glass hidden sm:inline-flex items-center gap-1.5 rounded-full px-4 py-2 font-headline text-xs font-semibold text-on-surface">
+            <svg class="icon-svg w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" y1="15" x2="12" y2="3" /></svg>
+            <span>Resume</span>
+          </a>
+          <a href="contact.html" class="liquid-btn-glass hidden md:inline-flex items-center gap-1.5 rounded-full px-4 py-2 font-headline text-xs font-semibold text-on-surface whitespace-nowrap"><span>Let's Talk</span></a>
+          <button type="button" id="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer" class="md:hidden liquid-btn-glass inline-flex items-center justify-center w-10 h-10 rounded-full text-on-surface">
+            <svg class="icon-svg w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7" /><line x1="4" y1="12" x2="20" y2="12" /><line x1="4" y1="17" x2="20" y2="17" /></svg>
+          </button>
+        </div>
+      </div>
+
+      <nav id="mobile-nav-drawer" hidden aria-label="Mobile navigation" class="mobile-nav-drawer md:hidden px-4 py-4 flex flex-col gap-1">
+        <a href="index.html" class="mobile-nav-link"><span>Home</span><span class="text-on-surface-variant text-xs">→</span></a>
+        <a href="focus.html" class="mobile-nav-link is-active" aria-current="page"><span>Focus</span></a>
+        <a href="recollect.html" class="mobile-nav-link"><span>Recollect</span><span class="text-on-surface-variant text-xs">→</span></a>
+        <a href="skills.html" class="mobile-nav-link"><span>Skills</span><span class="text-on-surface-variant text-xs">→</span></a>
+        <a href="contact.html" class="mobile-nav-link"><span>Contact</span><span class="text-on-surface-variant text-xs">→</span></a>
+        <a href="resume.pdf" download="Vaibhav_Luhar_Resume.pdf" class="mobile-nav-link text-tertiary mt-2 border border-white/10"><span>Download Resume (PDF)</span><span>↓</span></a>
+      </nav>
+    </header>
+
+    <main id="main-content" class="flex-1 max-w-[1280px] w-full mx-auto px-5 sm:px-6 md:px-10 pt-32 pb-20 flex flex-col gap-10">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div class="flex flex-col gap-2">
+          <span class="font-label text-[11px] uppercase tracking-[0.18em] text-tertiary">01 // What I Focus On</span>
+          <h1 class="font-display font-bold text-4xl md:text-6xl tracking-[-0.03em] text-on-surface leading-[1.04]">
+            Fundamentals first, <span class="font-editorial italic font-normal text-primary text-[1.12em]">real</span> builds second.
+          </h1>
+        </div>
+        <p class="font-body text-sm md:text-[15px] leading-relaxed text-on-surface-variant max-w-md">
+          As a first-year Computer Engineering student at PDEU, I'm focused on getting solid at core languages, shipping clean web interfaces, and steadily learning how AI works under the hood.
+        </p>
+      </div>
+
+      <section aria-label="Core focus areas" class="surface-band rounded-2xl grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-white/10 overflow-hidden">
+        <article class="p-8 md:p-10 flex flex-col gap-6 hover:bg-white/[0.025] transition-colors">
+          <div class="flex items-center justify-between">
+            <span class="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-tertiary/15 text-tertiary border border-tertiary/30">
+              <svg class="icon-svg w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2" /><rect x="9" y="9" width="6" height="6" /><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3" /></svg>
+            </span>
+            <span class="font-label text-[11px] tracking-[0.14em] text-tertiary">01 / CORE</span>
+          </div>
+          <div class="flex flex-col gap-2.5">
+            <h2 class="font-headline text-2xl font-bold text-on-surface">Programming Basics</h2>
+            <p class="font-body text-sm leading-relaxed text-on-surface-variant">
+              Practicing data structures, memory concepts, and problem solving in C, C++, and object-oriented Java through coursework and LeetCode.
+            </p>
+          </div>
+        </article>
+
+        <article class="p-8 md:p-10 flex flex-col gap-6 hover:bg-white/[0.025] transition-colors">
+          <div class="flex items-center justify-between">
+            <span class="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-primary/15 text-primary border border-primary/30">
+              <svg class="icon-svg w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a4 4 0 0 0-4 4v1a3 3 0 0 0-3 3v1a3 3 0 0 0 0 6v1a3 3 0 0 0 3 3h1a3 3 0 0 0 6 0h1a3 3 0 0 0 3-3v-1a3 3 0 0 0 0-6v-1a3 3 0 0 0-3-3V6a4 4 0 0 0-4-4Z" /><path d="M12 2v20" /></svg>
+            </span>
+            <span class="font-label text-[11px] tracking-[0.14em] text-primary">02 / LEARNING</span>
+          </div>
+          <div class="flex flex-col gap-2.5">
+            <h2 class="font-headline text-2xl font-bold text-on-surface">AI Foundations</h2>
+            <p class="font-body text-sm leading-relaxed text-on-surface-variant">
+              Currently learning core AI concepts and exploring how practical tools and models can support accessibility and everyday apps.
+            </p>
+          </div>
+        </article>
+
+        <article class="p-8 md:p-10 flex flex-col gap-6 hover:bg-white/[0.025] transition-colors">
+          <div class="flex items-center justify-between">
+            <span class="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-secondary/15 text-secondary border border-secondary/30">
+              <svg class="icon-svg w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2" /><line x1="8" y1="21" x2="16" y2="21" /><line x1="12" y1="17" x2="12" y2="21" /></svg>
+            </span>
+            <span class="font-label text-[11px] tracking-[0.14em] text-secondary">03 / WEB</span>
+          </div>
+          <div class="flex flex-col gap-2.5">
+            <h2 class="font-headline text-2xl font-bold text-on-surface">Web Development</h2>
+            <p class="font-body text-sm leading-relaxed text-on-surface-variant">
+              Building responsive, accessible interfaces with HTML, CSS, and JavaScript—improving UI prototyping one project at a time.
+            </p>
+          </div>
+        </article>
+      </section>
+
+      <!-- Real Achievements & Involvement (from resume) -->
+      <section aria-label="Achievements and involvement" class="flex flex-col gap-5">
+        <div class="flex flex-col gap-1">
+          <span class="font-label text-[11px] uppercase tracking-[0.18em] text-secondary">Highlights</span>
+          <h2 class="font-display font-bold text-2xl md:text-3xl tracking-tight text-on-surface">Milestones &amp; Involvement</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <article class="surface-band rounded-2xl p-6 flex flex-col gap-3">
+            <span class="font-label text-[10px] uppercase tracking-[0.14em] text-tertiary">Hackathon</span>
+            <h3 class="font-headline text-lg font-bold text-on-surface">Smart India Hackathon 2026</h3>
+            <p class="font-body text-xs sm:text-sm text-on-surface-variant leading-relaxed">Led a team of 4 as Team Leader &amp; Lead Developer to build Recollect, a gamified dementia-care platform.</p>
+          </article>
+
+          <article class="surface-band rounded-2xl p-6 flex flex-col gap-3">
+            <span class="font-label text-[10px] uppercase tracking-[0.14em] text-primary">Award</span>
+            <h3 class="font-headline text-lg font-bold text-on-surface">3× Science Exhibition Winner</h3>
+            <p class="font-body text-xs sm:text-sm text-on-surface-variant leading-relaxed">Won the school science exhibition three consecutive years through hands-on project building.</p>
+          </article>
+
+          <article class="surface-band rounded-2xl p-6 flex flex-col gap-3">
+            <span class="font-label text-[10px] uppercase tracking-[0.14em] text-accent-violet">Campus Club</span>
+            <h3 class="font-headline text-lg font-bold text-on-surface">PDEU Cubing Club — Enigma</h3>
+            <p class="font-body text-xs sm:text-sm text-on-surface-variant leading-relaxed">Active member practicing algorithmic speed-solving and collaborating with fellow students.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Near-Term Roadmap -->
+      <section aria-label="Learning roadmap" class="surface-band rounded-2xl p-7 md:p-9 flex flex-col gap-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div class="flex flex-col gap-1">
+            <span class="font-label text-[11px] uppercase tracking-[0.18em] text-primary">Next Up</span>
+            <h2 class="font-display font-bold text-2xl tracking-tight text-on-surface">What I'm Working Toward</h2>
+          </div>
+          <span class="font-label text-[11px] text-on-surface-variant">1st Year Roadmap</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2 border-t border-white/10">
+          <div class="flex flex-col gap-1.5">
+            <span class="font-label text-[11px] text-tertiary">01 // DSA</span>
+            <h3 class="font-headline text-base font-semibold text-on-surface">Consistent Problem Solving</h3>
+            <p class="font-body text-xs text-on-surface-variant leading-relaxed">Building steady practice on LeetCode using C++ STL and strengthening core algorithms.</p>
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <span class="font-label text-[11px] text-secondary">02 // PROJECTS</span>
+            <h3 class="font-headline text-base font-semibold text-on-surface">More Public Builds</h3>
+            <p class="font-body text-xs text-on-surface-variant leading-relaxed">Shipping small, focused C++, Java, and web utilities directly to GitHub.</p>
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <span class="font-label text-[11px] text-accent-violet">03 // EXPERIENCE</span>
+            <h3 class="font-headline text-base font-semibold text-on-surface">Internships &amp; Hackathons</h3>
+            <p class="font-body text-xs text-on-surface-variant leading-relaxed">Looking to join real teams, learn from experienced developers, and ship under deadlines.</p>
+          </div>
+        </div>
+      </section>
+
+      <article class="surface-band surface-band-ruby rounded-2xl p-8 md:p-12 flex flex-col md:flex-row md:items-end justify-between gap-8">
+        <div class="flex flex-col gap-3 max-w-3xl">
+          <span class="font-label text-[11px] uppercase tracking-[0.16em] text-white/80">Note // 01</span>
+          <p class="font-headline text-2xl md:text-3xl font-bold leading-[1.24] tracking-tight text-white">
+            “I'd rather show one honest project I genuinely care about than pad my portfolio with fake clones—learning in public and improving every week.”
+          </p>
+        </div>
+        <div class="shrink-0 flex flex-col md:items-end border-t md:border-t-0 md:border-l border-white/25 pt-4 md:pt-0 md:pl-8">
+          <span class="font-headline text-base font-bold text-white">Vaibhav Luhar</span>
+          <span class="font-label text-[11px] uppercase tracking-[0.12em] text-white/85">B.Tech 1st Year • PDEU</span>
+        </div>
+      </article>
+
+      <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+        <a href="index.html" class="liquid-btn-glass inline-flex items-center gap-2 rounded-full px-5 py-2.5 font-headline text-xs font-medium text-on-surface">← Back Home</a>
+        <a href="recollect.html" class="liquid-btn-accent inline-flex items-center gap-2 rounded-full px-6 py-2.5 font-headline text-xs font-semibold text-white">Next: Recollect →</a>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="max-w-[1440px] mx-auto px-5 sm:px-6 md:px-10 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+        <span class="font-body text-xs text-on-surface-variant">© 2026 Vaibhav Luhar — Computer Engineering Student, PDEU.</span>
+        <span class="font-label text-[11px] tracking-[0.14em] text-tertiary">C • C++ • JAVA • WEB • AI</span>
+      </div>
+    </footer>
+
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

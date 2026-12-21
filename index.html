@@ -5,27 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Vaibhav Luhar — Computer Engineering Student | C++, Java, Web &amp; AI</title>
   <meta name="description" content="Portfolio of Vaibhav Luhar, a first-year Computer Engineering student at PDEU working with C, C++, Java, Web Development, and AI foundations. Creator of Recollect, a gamified dementia care platform." />
-  <meta name="theme-color" content="#000000" />
+  <meta name="theme-color" content="#050507" />
 
-  <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
 
-  <!-- Open Graph / Social Sharing -->
-  <!-- TODO: Replace og:url and og:image with your deployed HTTPS URL (e.g. https://vaibhavwarrior7.github.io/portfolio/) -->
+  <!-- Open Graph / Twitter Card -->
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Vaibhav Luhar — Computer Engineering Student | C++, Java, Web &amp; AI" />
   <meta property="og:description" content="First-year Computer Engineering student at PDEU who built Recollect and is strengthening fundamentals in C, C++, Java, Web Dev, and AI." />
   <meta property="og:image" content="images/og-preview.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-
-  <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Vaibhav Luhar — Computer Engineering Student | C++, Java, Web &amp; AI" />
   <meta name="twitter:description" content="First-year Computer Engineering student at PDEU who built Recollect and is strengthening fundamentals in C, C++, Java, Web Dev, and AI." />
   <meta name="twitter:image" content="images/og-preview.jpg" />
 
-  <!-- Font Preconnect & Preload -->
+  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" />
@@ -41,16 +37,13 @@
           colors: {
             'primary': '#FF5C72',
             'on-primary': '#2B0008',
-            'primary-container': '#E91847',
             'secondary': '#FF9868',
-            'on-secondary': '#2E0C00',
             'tertiary': '#22E0F5',
             'on-tertiary': '#001F24',
             'accent-violet': '#CBA0FF',
             'success': '#4ADE80',
             'on-surface': '#F5F4FF',
             'on-surface-variant': '#D4D2E4',
-            'outline-variant': 'rgba(255, 255, 255, 0.14)',
           },
           fontFamily: {
             'display': ['"Syne"', 'system-ui', 'sans-serif'],
@@ -58,7 +51,6 @@
             'headline': ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
             'body': ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
             'label': ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
-            'mono': ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
           },
         },
       },
@@ -69,48 +61,26 @@
 </head>
 <body class="bg-black text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
 
-  <!-- Skip to Main Content (Accessibility) -->
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
-  <!-- Hidden SVG Liquid Refraction Filter (drives fluid glass ripple on card backdrops only) -->
-  <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden;">
-    <defs>
-      <filter id="liquid-refract" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
-        <feTurbulence type="fractalNoise" baseFrequency="0.011 0.017" numOctaves="2" seed="7" result="noise">
-          <animate attributeName="baseFrequency" dur="14s" values="0.011 0.017;0.018 0.010;0.013 0.022;0.011 0.017" repeatCount="indefinite" />
-        </feTurbulence>
-        <feDisplacementMap in="SourceGraphic" in2="noise" scale="18" xChannelSelector="R" yChannelSelector="G" />
-      </filter>
-    </defs>
-  </svg>
-
-  <!-- Fixed Scroll-Synced Portrait Canvas + Ambient Liquid Fluid Field -->
+  <!-- Smooth Scroll-Synced Portrait Canvas (no noisy blurred blobs) -->
   <div class="bg-stage" aria-hidden="true">
-    <div class="liquid-ambient" id="liquid-ambient">
-      <span class="liquid-blob blob-1"></span>
-      <span class="liquid-blob blob-2"></span>
-      <span class="liquid-blob blob-3"></span>
-      <span class="liquid-blob blob-4"></span>
-      <span class="liquid-blob blob-5"></span>
-    </div>
     <canvas id="frame-canvas"></canvas>
-    <div class="bg-scrim" id="bg-scrim"></div>
+    <div class="bg-scrim"></div>
   </div>
 
-  <!-- Site Shell -->
   <div class="relative z-10 flex flex-col min-h-screen">
 
-    <!-- Floating Liquid Glass Header -->
+    <!-- Shared Header -->
     <header id="site-header" class="site-header fixed top-0 inset-x-0 z-50">
       <div class="max-w-[1440px] mx-auto px-4 sm:px-6 md:px-10 h-[72px] flex items-center justify-between gap-3">
-        <a href="#top" class="flex items-center gap-2.5 sm:gap-3 group shrink-0" aria-label="Vaibhav Luhar home">
+        <a href="index.html" class="flex items-center gap-2.5 sm:gap-3 group shrink-0" aria-label="Vaibhav Luhar home">
           <span class="brand-mark inline-flex items-center justify-center w-10 h-10 shrink-0" aria-hidden="true">
-            <svg viewBox="0 0 64 64" width="40" height="40" class="w-10 h-10 block" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="40" height="40" class="w-10 h-10 block">
               <defs>
                 <linearGradient id="nav-vl-bg" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#191926" stop-opacity="0.92" />
-                  <stop offset="55%" stop-color="#0C0C14" stop-opacity="0.94" />
-                  <stop offset="100%" stop-color="#05050A" stop-opacity="0.96" />
+                  <stop offset="0%" stop-color="#191926" />
+                  <stop offset="100%" stop-color="#05050A" />
                 </linearGradient>
                 <linearGradient id="nav-vl-rim" x1="0" y1="0" x2="1" y2="1">
                   <stop offset="0%" stop-color="#FF5C72" stop-opacity="0.72" />
@@ -122,13 +92,8 @@
                   <stop offset="55%" stop-color="#E56E9E" />
                   <stop offset="100%" stop-color="#22E0F5" />
                 </linearGradient>
-                <linearGradient id="nav-vl-sheen" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.14" />
-                  <stop offset="48%" stop-color="#FFFFFF" stop-opacity="0" />
-                </linearGradient>
               </defs>
               <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#nav-vl-bg)" stroke="url(#nav-vl-rim)" stroke-width="1.6" />
-              <rect x="3" y="3" width="58" height="27" rx="15" fill="url(#nav-vl-sheen)" />
               <polygon points="10,18.5 16.7,18.5 22.6,39.2 28.1,18.5 32.1,18.5 24.5,45.5 19,45.5" fill="#F5F4FF" />
               <polygon points="37.4,18.5 43.8,18.5 43.8,40.4 55,40.4 52.6,45.5 37.4,45.5" fill="url(#nav-vl-l-grad)" />
             </svg>
@@ -140,47 +105,59 @@
         </a>
 
         <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-5 lg:gap-8">
-          <a href="#focus" class="nav-link">Focus</a>
-          <a href="#projects" class="nav-link">Recollect</a>
-          <a href="#skills" class="nav-link">Skills</a>
-          <a href="#connect" class="nav-link">Contact</a>
+          <a href="index.html" class="nav-link is-active" aria-current="page">Home</a>
+          <a href="focus.html" class="nav-link">Focus</a>
+          <a href="recollect.html" class="nav-link">Recollect</a>
+          <a href="skills.html" class="nav-link">Skills</a>
+          <a href="contact.html" class="nav-link">Contact</a>
         </nav>
 
-        <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
-          <a href="resume.pdf" download="Vaibhav_Luhar_Resume.pdf" class="liquid-btn-glass inline-flex items-center gap-1.5 rounded-full px-3 sm:px-4 py-2 font-headline text-xs font-semibold tracking-wide text-on-surface" aria-label="Download Resume PDF">
-            <svg class="icon-svg w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <div class="flex items-center gap-2 shrink-0">
+          <a href="resume.pdf" download="Vaibhav_Luhar_Resume.pdf" class="liquid-btn-glass hidden sm:inline-flex items-center gap-1.5 rounded-full px-4 py-2 font-headline text-xs font-semibold text-on-surface" aria-label="Download Resume PDF">
+            <svg class="icon-svg w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
               <polyline points="7 10 12 15 17 10" />
               <line x1="12" y1="15" x2="12" y2="3" />
             </svg>
-            <span class="hidden sm:inline">Resume</span>
+            <span>Resume</span>
           </a>
 
-          <a href="#connect" class="liquid-btn-glass inline-flex items-center gap-1.5 sm:gap-2 rounded-full px-3.5 sm:px-5 py-2 font-headline text-xs font-semibold tracking-wide text-on-surface whitespace-nowrap">
-            <svg class="icon-svg w-3.5 h-3.5 shrink-0 hidden sm:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polyline points="4 17 10 11 4 5" />
-              <line x1="12" y1="19" x2="20" y2="19" />
-            </svg>
+          <a href="contact.html" class="liquid-btn-glass hidden md:inline-flex items-center gap-1.5 rounded-full px-4 py-2 font-headline text-xs font-semibold text-on-surface whitespace-nowrap">
             <span>Let's Talk</span>
           </a>
+
+          <button type="button" id="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer" class="md:hidden liquid-btn-glass inline-flex items-center justify-center w-10 h-10 rounded-full text-on-surface">
+            <svg class="icon-svg w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="4" y1="7" x2="20" y2="7" />
+              <line x1="4" y1="12" x2="20" y2="12" />
+              <line x1="4" y1="17" x2="20" y2="17" />
+            </svg>
+          </button>
         </div>
       </div>
+
+      <!-- Mobile Drawer -->
+      <nav id="mobile-nav-drawer" hidden aria-label="Mobile navigation" class="mobile-nav-drawer md:hidden px-4 py-4 flex flex-col gap-1">
+        <a href="index.html" class="mobile-nav-link is-active" aria-current="page"><span>Home</span></a>
+        <a href="focus.html" class="mobile-nav-link"><span>Focus</span><span class="text-on-surface-variant text-xs">→</span></a>
+        <a href="recollect.html" class="mobile-nav-link"><span>Recollect</span><span class="text-on-surface-variant text-xs">→</span></a>
+        <a href="skills.html" class="mobile-nav-link"><span>Skills</span><span class="text-on-surface-variant text-xs">→</span></a>
+        <a href="contact.html" class="mobile-nav-link"><span>Contact</span><span class="text-on-surface-variant text-xs">→</span></a>
+        <a href="resume.pdf" download="Vaibhav_Luhar_Resume.pdf" class="mobile-nav-link text-tertiary mt-2 border border-white/10"><span>Download Resume (PDF)</span><span>↓</span></a>
+      </nav>
+
       <div class="scroll-progress-bar" aria-hidden="true">
         <span id="scroll-progress-fill"></span>
       </div>
     </header>
 
     <main id="main-content" class="flex-1 flex flex-col">
-      <div id="top"></div>
 
-      <!-- ================================================================
-           ACT I: HERO — 100vh Open Portrait Stage (Center is 100% SACRED)
-           ================================================================ -->
-      <section aria-label="Introduction" class="hero-stage relative min-h-[100svh] w-full flex flex-col justify-center pt-24 pb-10 px-5 sm:px-6 md:px-10 max-w-[1440px] mx-auto">
-
+      <!-- HERO: 100svh Open Portrait Stage -->
+      <section aria-label="Introduction" class="relative min-h-[100svh] w-full flex flex-col justify-center pt-24 pb-20 px-5 sm:px-6 md:px-10 max-w-[1440px] mx-auto">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end lg:items-center">
 
-          <!-- Left Rail: Identity, Tagline & Actions -->
+          <!-- Left Rail -->
           <div class="lg:col-span-4 flex flex-col gap-5 sm:gap-6 pt-[38vh] sm:pt-[44vh] lg:pt-0">
             <div class="flex items-center gap-2.5">
               <span class="inline-block w-2 h-2 rounded-full bg-success pulse-dot shrink-0" aria-hidden="true"></span>
@@ -201,11 +178,11 @@
             </div>
 
             <div class="flex flex-wrap items-center gap-3 pt-1">
-              <a href="#projects" class="liquid-btn-accent inline-flex items-center gap-2 rounded-full px-5 sm:px-6 py-3 font-headline text-sm font-semibold text-white">
-                <span>View Recollect</span>
+              <a href="#explore" class="liquid-btn-accent inline-flex items-center gap-2 rounded-full px-6 py-3 font-headline text-sm font-semibold text-white">
+                <span>View More</span>
                 <svg class="icon-svg w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <line x1="7" y1="17" x2="17" y2="7" />
-                  <polyline points="7 7 17 7 17 17" />
+                  <line x1="12" y1="5" x2="12" y2="19" />
+                  <polyline points="19 12 12 19 5 12" />
                 </svg>
               </a>
               <a href="resume.pdf" download="Vaibhav_Luhar_Resume.pdf" class="liquid-btn-glass inline-flex items-center gap-2 rounded-full px-5 sm:px-6 py-3 font-headline text-sm font-medium text-on-surface">
@@ -219,11 +196,11 @@
             </div>
           </div>
 
-          <!-- Sacred Center Void: Portrait Face Lives Here Unobstructed -->
+          <!-- Center column kept completely clear for the portrait -->
           <div class="hidden lg:block lg:col-span-4" aria-hidden="true"></div>
 
-          <!-- Right Rail: Clear, Honest Student Details -->
-          <div class="hidden lg:flex lg:col-span-4 flex-col items-end text-right gap-9">
+          <!-- Right Rail -->
+          <div class="hidden lg:flex lg:col-span-4 flex-col items-end text-right gap-8">
             <div class="flex flex-col gap-1.5">
               <span class="font-label text-xs uppercase tracking-[0.18em] text-tertiary">Currently Building</span>
               <span class="font-headline text-2xl xl:text-[26px] font-semibold text-on-surface leading-snug">Core CS Foundations &amp; Web</span>
@@ -247,275 +224,146 @@
                 <span class="text-success font-semibold">Intern / Collab</span>
               </div>
             </div>
-
-            <div class="flex items-end gap-1.5 h-6 signal-bars" aria-hidden="true">
-              <span class="w-1.5 h-3 rounded-full bg-primary/90"></span>
-              <span class="w-1.5 h-5 rounded-full bg-secondary/90"></span>
-              <span class="w-1.5 h-3.5 rounded-full bg-accent-violet/90"></span>
-              <span class="w-1.5 h-6 rounded-full bg-tertiary/90"></span>
-              <span class="w-1.5 h-4 rounded-full bg-primary/90"></span>
-            </div>
           </div>
         </div>
+
+        <!-- Clear minimal scroll indicator (auto-hides on scroll) -->
+        <a href="#explore" id="scroll-indicator" class="scroll-indicator" aria-label="Scroll down to explore">
+          <span>Scroll</span>
+          <svg class="icon-svg w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9" />
+          </svg>
+        </a>
       </section>
 
-      <!-- Deliberate breathing room so user watches the sunglasses lift unobstructed -->
-      <div class="h-[18vh] md:h-[26vh]" aria-hidden="true"></div>
+      <!-- Open breathing room so scrolling plays the sunglasses lift cleanly -->
+      <div class="h-[22vh] md:h-[30vh]" aria-hidden="true"></div>
 
-      <!-- ================================================================
-           REAL EDITABLE STATS STRIP (Replace TODO values with your numbers)
-           ================================================================ -->
-      <section aria-label="Snapshot statistics" class="max-w-[1440px] w-full mx-auto px-5 sm:px-6 md:px-10 pb-20 sm:pb-24 reveal">
-        <div class="surface-band rounded-2xl px-6 py-8 md:px-10 md:py-10 grid grid-cols-2 lg:grid-cols-4 gap-8">
-          <div class="flex flex-col gap-1.5">
-            <span class="font-display text-3xl sm:text-4xl md:text-5xl text-primary tracking-tight tabular-nums leading-none">01st</span>
-            <span class="font-label text-[11px] uppercase tracking-[0.12em] text-on-surface-variant">Year Computer Engg @ PDEU</span>
-          </div>
-          <div class="flex flex-col gap-1.5">
-            <span class="font-display text-3xl sm:text-4xl md:text-5xl text-secondary tracking-tight tabular-nums leading-none">00</span>
-            <span class="font-label text-[11px] uppercase tracking-[0.12em] text-on-surface-variant">LeetCode Problems Solved</span>
-          </div>
-          <div class="flex flex-col gap-1.5">
-            <span class="font-display text-3xl sm:text-4xl md:text-5xl text-tertiary tracking-tight tabular-nums leading-none">02</span>
-            <span class="font-label text-[11px] uppercase tracking-[0.12em] text-on-surface-variant">GitHub Repositories</span>
-          </div>
-          <div class="flex flex-col gap-1.5">
-            <span class="font-display text-3xl sm:text-4xl md:text-5xl text-accent-violet tracking-tight tabular-nums leading-none">02</span>
-            <span class="font-label text-[11px] uppercase tracking-[0.12em] text-on-surface-variant">Hackathons Joined</span>
-          </div>
-        </div>
-      </section>
+      <!-- EXPLORE: Stats Snapshot + Compact Glimpse of Every Page -->
+      <div id="explore" class="max-w-[1280px] w-full mx-auto px-5 sm:px-6 md:px-10 pb-24 flex flex-col gap-16 md:gap-20">
 
-      <!-- ================================================================
-           SECTION 02: CURRENT FOCUS
-           ================================================================ -->
-      <section id="focus" class="max-w-[1440px] w-full mx-auto px-5 sm:px-6 md:px-10 py-16 sm:py-20 reveal">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 sm:mb-12">
-          <div class="flex flex-col gap-2">
-            <span class="font-label text-[11px] uppercase tracking-[0.18em] text-tertiary">02 // What I Focus On</span>
-            <h2 class="font-display font-bold text-3xl md:text-5xl tracking-[-0.025em] text-on-surface leading-[1.08]">
-              Fundamentals first, <span class="font-editorial italic font-normal text-primary text-[1.14em]">real</span> builds second.
-            </h2>
-          </div>
-          <p class="font-body text-sm md:text-[15px] leading-relaxed text-on-surface-variant max-w-md">
-            As a first-year Computer Engineering student, I'm focused on getting solid at core languages, shipping clean web interfaces, and steadily learning how AI works under the hood.
-          </p>
-        </div>
-
-        <div class="surface-band rounded-2xl grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-white/15 overflow-hidden">
-          <article class="p-7 md:p-10 flex flex-col gap-6 hover:bg-white/[0.03] transition-colors duration-200">
-            <div class="flex items-center justify-between">
-              <span class="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-tertiary/15 text-tertiary border border-tertiary/35">
-                <svg class="icon-svg w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect x="4" y="4" width="16" height="16" rx="2" />
-                  <rect x="9" y="9" width="6" height="6" />
-                  <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3" />
-                </svg>
-              </span>
-              <span class="font-label text-[11px] tracking-[0.14em] text-tertiary">01 / CORE</span>
+        <!-- Real Stats Strip -->
+        <section aria-label="Snapshot statistics" class="reveal">
+          <div class="surface-band rounded-2xl px-6 py-8 md:px-10 md:py-9 grid grid-cols-2 lg:grid-cols-4 gap-8">
+            <div class="flex flex-col gap-1.5">
+              <span class="font-display text-3xl sm:text-4xl md:text-5xl text-primary tracking-tight tabular-nums leading-none">01st</span>
+              <span class="font-label text-[11px] uppercase tracking-[0.12em] text-on-surface-variant">Year Computer Engg @ PDEU</span>
             </div>
-            <div class="flex flex-col gap-2.5">
-              <h3 class="font-headline text-2xl font-bold text-on-surface">Programming Basics</h3>
-              <p class="font-body text-sm leading-relaxed text-on-surface-variant">
-                Practicing data structures, memory concepts, and problem solving in C, C++, and object-oriented Java through coursework and LeetCode.
-              </p>
+            <div class="flex flex-col gap-1.5">
+              <span class="font-display text-3xl sm:text-4xl md:text-5xl text-secondary tracking-tight tabular-nums leading-none">00</span>
+              <span class="font-label text-[11px] uppercase tracking-[0.12em] text-on-surface-variant">LeetCode Problems Solved</span>
             </div>
-          </article>
-
-          <article class="p-7 md:p-10 flex flex-col gap-6 hover:bg-white/[0.03] transition-colors duration-200">
-            <div class="flex items-center justify-between">
-              <span class="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-primary/15 text-primary border border-primary/35">
-                <svg class="icon-svg w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M12 2a4 4 0 0 0-4 4v1a3 3 0 0 0-3 3v1a3 3 0 0 0 0 6v1a3 3 0 0 0 3 3h1a3 3 0 0 0 6 0h1a3 3 0 0 0 3-3v-1a3 3 0 0 0 0-6v-1a3 3 0 0 0-3-3V6a4 4 0 0 0-4-4Z" />
-                  <path d="M12 2v20" />
-                </svg>
-              </span>
-              <span class="font-label text-[11px] tracking-[0.14em] text-primary">02 / LEARNING</span>
+            <div class="flex flex-col gap-1.5">
+              <span class="font-display text-3xl sm:text-4xl md:text-5xl text-tertiary tracking-tight tabular-nums leading-none">02</span>
+              <span class="font-label text-[11px] uppercase tracking-[0.12em] text-on-surface-variant">GitHub Repositories</span>
             </div>
-            <div class="flex flex-col gap-2.5">
-              <h3 class="font-headline text-2xl font-bold text-on-surface">AI Foundations</h3>
-              <p class="font-body text-sm leading-relaxed text-on-surface-variant">
-                Currently learning core AI concepts and exploring how practical tools and models can support accessibility and everyday apps.
-              </p>
-            </div>
-          </article>
-
-          <article class="p-7 md:p-10 flex flex-col gap-6 hover:bg-white/[0.03] transition-colors duration-200">
-            <div class="flex items-center justify-between">
-              <span class="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-secondary/15 text-secondary border border-secondary/35">
-                <svg class="icon-svg w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect x="2" y="3" width="20" height="14" rx="2" />
-                  <line x1="8" y1="21" x2="16" y2="21" />
-                  <line x1="12" y1="17" x2="12" y2="21" />
-                </svg>
-              </span>
-              <span class="font-label text-[11px] tracking-[0.14em] text-secondary">03 / WEB</span>
-            </div>
-            <div class="flex flex-col gap-2.5">
-              <h3 class="font-headline text-2xl font-bold text-on-surface">Web Development</h3>
-              <p class="font-body text-sm leading-relaxed text-on-surface-variant">
-                Building responsive, accessible interfaces with HTML, CSS, and JavaScript—improving UI prototyping one project at a time.
-              </p>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <!-- ================================================================
-           SECTION 03: FEATURED PROJECT — RECOLLECT
-           ================================================================ -->
-      <section id="projects" class="max-w-[1440px] w-full mx-auto px-5 sm:px-6 md:px-10 py-16 sm:py-20 reveal">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 sm:mb-12">
-          <div class="flex flex-col gap-2">
-            <span class="font-label text-[11px] uppercase tracking-[0.18em] text-secondary">03 // Featured Project</span>
-            <h2 class="font-display font-bold text-3xl md:text-5xl tracking-[-0.025em] text-on-surface leading-[1.08]">
-              Featured build: <span class="font-editorial italic font-normal text-tertiary text-[1.14em]">Recollect.</span>
-            </h2>
-          </div>
-          <span class="font-label text-[11px] uppercase tracking-[0.14em] text-on-surface-variant">
-            01 Project • More coming soon
-          </span>
-        </div>
-
-        <!-- Flagship Case Study Card: Recollect -->
-        <article class="surface-band rounded-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 group">
-          <!-- Screenshot Preview -->
-          <div class="lg:col-span-6 relative overflow-hidden min-h-[260px] lg:min-h-[420px] bg-[#0B0F12] flex items-center justify-center p-4 sm:p-6">
-            <div class="relative w-full rounded-xl overflow-hidden shadow-2xl border border-white/15 bg-[#F6FAF9]">
-              <img
-                src="images/recollect.webp?v=2"
-                width="1024"
-                height="512"
-                loading="lazy"
-                decoding="async"
-                alt="Recollect senior tablet interface showing Garden Stars gamification, Tap to listen to your day audio button, Morning Medicine reminder, Call Help, and Caregiver Settings"
-                class="w-full h-auto block object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
-              />
-            </div>
-            <div class="absolute top-4 left-4 flex items-center gap-2 z-10">
-              <span class="rounded-full bg-tertiary text-on-tertiary px-3.5 py-1 font-label text-[11px] font-bold tabular-nums">01</span>
-              <span class="liquid-pill text-on-surface px-3 py-1 font-label text-[10px] uppercase tracking-[0.12em]">Flagship</span>
+            <div class="flex flex-col gap-1.5">
+              <span class="font-display text-3xl sm:text-4xl md:text-5xl text-accent-violet tracking-tight tabular-nums leading-none">02</span>
+              <span class="font-label text-[11px] uppercase tracking-[0.12em] text-on-surface-variant">Hackathons Joined</span>
             </div>
           </div>
+        </section>
 
-          <!-- Project Details -->
-          <div class="lg:col-span-6 p-7 sm:p-8 md:p-11 flex flex-col justify-between gap-7">
-            <div class="flex flex-col gap-5">
-              <div class="flex flex-col gap-2">
-                <span class="font-label text-[11px] uppercase tracking-[0.16em] text-tertiary">HealthTech • Gamified Dementia Care</span>
-                <h3 class="font-display font-extrabold text-4xl md:text-5xl tracking-[-0.025em] text-on-surface leading-none">
-                  Recollect<span class="text-primary">.</span>
-                </h3>
-              </div>
+        <!-- Glimpse 01: Focus -->
+        <section aria-label="Focus overview" class="flex flex-col gap-6 reveal">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div class="flex flex-col gap-1.5">
+              <span class="font-label text-[11px] uppercase tracking-[0.18em] text-tertiary">01 // Focus</span>
+              <h2 class="font-display font-bold text-3xl md:text-4xl tracking-[-0.025em] text-on-surface">
+                What I'm <span class="font-editorial italic font-normal text-primary text-[1.12em]">focused</span> on.
+              </h2>
+            </div>
+            <a href="focus.html" class="font-label text-[11px] uppercase tracking-[0.14em] text-tertiary hover:text-white transition-colors">
+              Explore Focus →
+            </a>
+          </div>
 
-              <p class="font-body text-[15px] md:text-base leading-relaxed text-on-surface-variant max-w-prose">
-                A gamified platform for older adults living with dementia to record their daily activities through simple, encouraging prompts—sending progress reports to doctors and family members.
-              </p>
+          <div class="surface-band rounded-2xl grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-white/10">
+            <div class="p-6 md:p-7 flex flex-col gap-2">
+              <span class="font-label text-[10px] tracking-[0.14em] text-tertiary">01 / CORE</span>
+              <h3 class="font-headline text-lg font-bold text-on-surface">Programming Basics</h3>
+              <p class="font-body text-xs sm:text-sm text-on-surface-variant leading-relaxed">Data structures, memory concepts, and problem solving in C, C++, and Java.</p>
+            </div>
+            <div class="p-6 md:p-7 flex flex-col gap-2">
+              <span class="font-label text-[10px] tracking-[0.14em] text-primary">02 / LEARNING</span>
+              <h3 class="font-headline text-lg font-bold text-on-surface">AI Foundations</h3>
+              <p class="font-body text-xs sm:text-sm text-on-surface-variant leading-relaxed">Learning core AI concepts and practical ways intelligent tools support real apps.</p>
+            </div>
+            <div class="p-6 md:p-7 flex flex-col gap-2">
+              <span class="font-label text-[10px] tracking-[0.14em] text-secondary">03 / WEB</span>
+              <h3 class="font-headline text-lg font-bold text-on-surface">Web Development</h3>
+              <p class="font-body text-xs sm:text-sm text-on-surface-variant leading-relaxed">Responsive, accessible interfaces built with HTML, CSS, and JavaScript.</p>
+            </div>
+          </div>
+        </section>
 
-              <!-- Structured Metadata: Role & Tech Stack -->
-              <dl class="grid grid-cols-1 sm:grid-cols-2 gap-4 rounded-xl border border-white/15 bg-white/[0.04] p-4">
-                <div class="flex flex-col gap-1">
-                  <dt class="font-label text-[10px] uppercase tracking-[0.14em] text-on-surface-variant">My Role</dt>
-                  <dd class="font-body text-sm font-medium text-on-surface">Team Leader and Lead Developer</dd>
-                </div>
-                <div class="flex flex-col gap-1">
-                  <dt class="font-label text-[10px] uppercase tracking-[0.14em] text-on-surface-variant">Tech Stack</dt>
-                  <dd class="font-body text-sm font-medium text-on-surface">HTML5, CSS3, ES6+</dd>
-                </div>
-              </dl>
+        <!-- Glimpse 02: Recollect -->
+        <section aria-label="Featured project overview" class="flex flex-col gap-6 reveal">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div class="flex flex-col gap-1.5">
+              <span class="font-label text-[11px] uppercase tracking-[0.18em] text-secondary">02 // Featured Project</span>
+              <h2 class="font-display font-bold text-3xl md:text-4xl tracking-[-0.025em] text-on-surface">
+                Built <span class="font-editorial italic font-normal text-tertiary text-[1.12em]">Recollect.</span>
+              </h2>
+            </div>
+            <a href="recollect.html" class="font-label text-[11px] uppercase tracking-[0.14em] text-secondary hover:text-white transition-colors">
+              Full Details →
+            </a>
+          </div>
 
-              <!-- Core Features -->
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-1">
-                <div class="border-t border-white/15 pt-3 flex flex-col gap-1">
-                  <span class="font-label text-[10px] uppercase tracking-[0.14em] text-primary">01</span>
-                  <span class="font-headline text-sm font-semibold text-on-surface">Activity Logging</span>
-                  <span class="font-body text-xs text-on-surface-variant leading-relaxed">Helps older adults record daily activities.</span>
-                </div>
-                <div class="border-t border-white/15 pt-3 flex flex-col gap-1">
-                  <span class="font-label text-[10px] uppercase tracking-[0.14em] text-tertiary">02</span>
-                  <span class="font-headline text-sm font-semibold text-on-surface">Gamified Flow</span>
-                  <span class="font-body text-xs text-on-surface-variant leading-relaxed">Gentle, motivating daily interaction design.</span>
-                </div>
-                <div class="border-t border-white/15 pt-3 flex flex-col gap-1">
-                  <span class="font-label text-[10px] uppercase tracking-[0.14em] text-secondary">03</span>
-                  <span class="font-headline text-sm font-semibold text-on-surface">Care Reports</span>
-                  <span class="font-body text-xs text-on-surface-variant leading-relaxed">Sends updates to doctors and family members.</span>
-                </div>
+          <article class="surface-band rounded-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 group">
+            <div class="lg:col-span-5 bg-[#0B0F12] flex items-center justify-center p-4 sm:p-5">
+              <div class="w-full rounded-xl overflow-hidden border border-white/15 bg-[#F6FAF9]">
+                <img
+                  src="images/recollect.webp?v=2"
+                  width="1024"
+                  height="512"
+                  loading="lazy"
+                  decoding="async"
+                  alt="Recollect senior tablet interface showing Garden Stars gamification and daily medicine reminder"
+                  class="w-full h-auto block object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
+                />
               </div>
             </div>
-
-            <!-- Action Buttons: Live Demo, GitHub & Ask About Recollect (pre-fills contact form) -->
-            <div class="flex flex-wrap items-center gap-3 pt-5 border-t border-white/15">
-              <a href="https://creatomat.github.io/ByteForce/" target="_blank" rel="noopener noreferrer" class="liquid-btn-cyan inline-flex items-center gap-2 rounded-full px-5 py-2.5 font-headline text-xs font-semibold text-on-surface" aria-label="Open Recollect Live Demo in new tab">
-                <span>Live Demo</span>
-                <svg class="icon-svg w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-                  <polyline points="15 3 21 3 21 9" />
-                  <line x1="10" y1="14" x2="21" y2="3" />
-                </svg>
-              </a>
-
-              <button type="button" id="ask-recollect-btn" class="liquid-btn-accent inline-flex items-center gap-2 rounded-full px-5 py-2.5 font-headline text-xs font-semibold text-white">
-                <span>Ask About Recollect</span>
-                <svg class="icon-svg w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <line x1="5" y1="12" x2="19" y2="12" />
-                  <polyline points="12 5 19 12 12 19" />
-                </svg>
-              </button>
+            <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between gap-6">
+              <div class="flex flex-col gap-3">
+                <span class="font-label text-[10px] uppercase tracking-[0.14em] text-tertiary">Team Leader &amp; Lead Developer • HTML5, CSS3, ES6+</span>
+                <p class="font-body text-sm sm:text-[15px] text-on-surface-variant leading-relaxed max-w-prose">
+                  A gamified platform helping older adults living with dementia record their daily activities and automatically send clear progress reports to doctors and family members.
+                </p>
+              </div>
+              <div class="flex flex-wrap items-center gap-3">
+                <a href="recollect.html" class="liquid-btn-accent inline-flex items-center gap-2 rounded-full px-5 py-2.5 font-headline text-xs font-semibold text-white">
+                  <span>View Recollect</span>
+                  <span>→</span>
+                </a>
+                <a href="https://creatomat.github.io/ByteForce/" target="_blank" rel="noopener noreferrer" class="liquid-btn-cyan inline-flex items-center gap-2 rounded-full px-5 py-2.5 font-headline text-xs font-semibold text-on-surface">
+                  <span>Live Demo</span>
+                  <svg class="icon-svg w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /><polyline points="15 3 21 3 21 9" /><line x1="10" y1="14" x2="21" y2="3" /></svg>
+                </a>
+              </div>
             </div>
-          </div>
-        </article>
+          </article>
+        </section>
 
-        <!-- Honest Next-Build Note -->
-        <div class="surface-band mt-6 rounded-2xl px-6 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div class="flex items-center gap-3">
-            <span class="inline-block w-2 h-2 rounded-full bg-secondary pulse-dot shrink-0" aria-hidden="true"></span>
-            <span class="font-body text-sm text-on-surface/90">
-              Early in my degree—more small builds and coursework projects in <strong class="text-on-surface">C++, Java, Web &amp; AI</strong> are on the way.
-            </span>
-          </div>
-          <a href="#connect" class="shrink-0 font-label text-[11px] uppercase tracking-[0.14em] text-secondary hover:text-on-surface transition-colors">
-            Build together →
-          </a>
-        </div>
-
-        <!-- Grounded Student Note (Molten Ruby Liquid Glass) -->
-        <article class="surface-band surface-band-ruby mt-8 rounded-2xl p-7 sm:p-8 md:p-12 flex flex-col md:flex-row md:items-end justify-between gap-8">
-          <div class="flex flex-col gap-4 max-w-3xl">
-            <span class="font-label text-[11px] uppercase tracking-[0.16em] text-white/80">Note // 01</span>
-            <p class="font-headline text-2xl md:text-3xl font-bold leading-[1.24] tracking-tight text-white">
-              “I'd rather show one honest project I genuinely care about than pad my portfolio with fake clones—learning in public and improving every week.”
-            </p>
-          </div>
-          <div class="shrink-0 flex flex-col md:items-end border-t md:border-t-0 md:border-l border-white/25 pt-4 md:pt-0 md:pl-8">
-            <span class="font-headline text-base font-bold text-white">Vaibhav Luhar</span>
-            <span class="font-label text-[11px] uppercase tracking-[0.12em] text-white/85">B.Tech 1st Year • PDEU</span>
-          </div>
-        </article>
-      </section>
-
-      <!-- ================================================================
-           SECTION 04 & 05: EDUCATION, SPLIT SKILLS & PROCESS
-           ================================================================ -->
-      <section id="skills" class="max-w-[1440px] w-full mx-auto px-5 sm:px-6 md:px-10 py-16 sm:py-20 reveal">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          <!-- Education & Two-Group Skills -->
-          <div class="lg:col-span-6 surface-band rounded-2xl p-7 sm:p-8 md:p-10 flex flex-col justify-between gap-9">
-            <div class="flex flex-col gap-2">
-              <span class="font-label text-[11px] uppercase tracking-[0.18em] text-primary">04 // Education &amp; Skills</span>
-              <h2 class="font-display font-bold text-3xl tracking-tight text-on-surface">Foundations &amp; Tools</h2>
+        <!-- Glimpse 03: Skills & Education -->
+        <section aria-label="Skills overview" class="flex flex-col gap-6 reveal">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div class="flex flex-col gap-1.5">
+              <span class="font-label text-[11px] uppercase tracking-[0.18em] text-primary">03 // Skills &amp; Education</span>
+              <h2 class="font-display font-bold text-3xl md:text-4xl tracking-[-0.025em] text-on-surface">
+                Tools &amp; <span class="font-editorial italic font-normal text-secondary text-[1.12em]">stack.</span>
+              </h2>
             </div>
+            <a href="skills.html" class="font-label text-[11px] uppercase tracking-[0.14em] text-primary hover:text-white transition-colors">
+              View Workflow →
+            </a>
+          </div>
 
-            <div class="border-l-2 border-tertiary pl-5 flex flex-col gap-1.5">
-              <span class="font-label text-[11px] uppercase tracking-[0.14em] text-tertiary">2026 — Present</span>
-              <h3 class="font-headline text-xl font-bold text-on-surface">B.Tech in Computer Engineering</h3>
-              <p class="font-body text-sm text-on-surface-variant">Pandit Deendayal Energy University (PDEU) • Gujarat, India</p>
-            </div>
-
-            <!-- Group 1: Comfortable with -->
-            <div class="flex flex-col gap-3.5">
-              <span class="font-label text-[11px] uppercase tracking-[0.14em] text-on-surface">Comfortable with</span>
-              <div class="flex flex-wrap gap-2.5">
+          <div class="surface-band rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-8">
+            <div class="flex flex-col gap-3">
+              <span class="font-label text-[10px] uppercase tracking-[0.14em] text-on-surface-variant">Comfortable with</span>
+              <div class="flex flex-wrap gap-2">
                 <span class="skill-pill border-primary/50 text-primary">C</span>
                 <span class="skill-pill border-tertiary/50 text-tertiary">C++</span>
                 <span class="skill-pill border-secondary/50 text-secondary">Java</span>
@@ -525,306 +373,46 @@
                 <span class="skill-pill border-secondary/50 text-secondary">Git</span>
               </div>
             </div>
-
-            <!-- Group 2: Currently learning -->
-            <div class="flex flex-col gap-3.5 pt-5 border-t border-white/15">
-              <span class="font-label text-[11px] uppercase tracking-[0.14em] text-on-surface-variant">Currently learning</span>
-              <div class="flex flex-wrap gap-2.5">
+            <div class="flex flex-col gap-3 md:border-l md:border-white/10 md:pl-8 shrink-0">
+              <span class="font-label text-[10px] uppercase tracking-[0.14em] text-on-surface-variant">Currently learning</span>
+              <div class="flex flex-wrap gap-2">
                 <span class="skill-pill border-tertiary/45 text-tertiary">AI Foundations</span>
                 <span class="skill-pill border-accent-violet/45 text-accent-violet">UI Prototyping</span>
               </div>
             </div>
           </div>
+        </section>
 
-          <!-- Work Process -->
-          <div class="lg:col-span-6 surface-band rounded-2xl p-7 sm:p-8 md:p-10 flex flex-col gap-8">
-            <div class="flex flex-col gap-2">
-              <span class="font-label text-[11px] uppercase tracking-[0.18em] text-secondary">05 // How I Work</span>
-              <h2 class="font-display font-bold text-3xl tracking-tight text-on-surface">How I Learn &amp; Build</h2>
-            </div>
-
-            <div class="flex flex-col divide-y divide-white/15">
-              <div class="py-5 first:pt-0 flex items-start gap-5">
-                <span class="font-label text-xs font-bold text-primary pt-1 tabular-nums">01</span>
-                <div class="flex flex-col gap-1">
-                  <h3 class="font-headline text-lg font-bold text-on-surface">Break down the problem</h3>
-                  <p class="font-body text-sm leading-relaxed text-on-surface-variant">Outline the core data structures, inputs, and simple user flows before writing code.</p>
-                </div>
-              </div>
-
-              <div class="py-5 flex items-start gap-5">
-                <span class="font-label text-xs font-bold text-tertiary pt-1 tabular-nums">02</span>
-                <div class="flex flex-col gap-1">
-                  <h3 class="font-headline text-lg font-bold text-on-surface">Build &amp; test small</h3>
-                  <p class="font-body text-sm leading-relaxed text-on-surface-variant">Write working versions in C++, Java, or HTML/CSS/JS, test edge cases, and iterate step by step.</p>
-                </div>
-              </div>
-
-              <div class="py-5 last:pb-0 flex items-start gap-5">
-                <span class="font-label text-xs font-bold text-secondary pt-1 tabular-nums">03</span>
-                <div class="flex flex-col gap-1">
-                  <h3 class="font-headline text-lg font-bold text-on-surface">Share &amp; improve</h3>
-                  <p class="font-body text-sm leading-relaxed text-on-surface-variant">Version code with Git on GitHub, ask for feedback from peers or mentors, and refine what isn't clear.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ================================================================
-           SECTION 06: CONTACT, PLATFORMS & WEB3FORMS MESSAGE FORM
-           ================================================================ -->
-      <section id="connect" class="max-w-[1440px] w-full mx-auto px-5 sm:px-6 md:px-10 py-16 sm:py-20 reveal">
-        <div class="flex flex-col gap-10">
-
-          <!-- Section Header -->
-          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
-            <div class="flex flex-col gap-3">
-              <span class="font-label text-[11px] uppercase tracking-[0.18em] text-tertiary">06 // Open for Collaboration</span>
-              <h2 class="font-display font-extrabold text-4xl md:text-6xl leading-[0.98] tracking-[-0.03em] text-on-surface">
+        <!-- Glimpse 04: Contact CTA -->
+        <section aria-label="Contact overview" class="reveal">
+          <div class="surface-band rounded-2xl p-7 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+            <div class="flex flex-col gap-2 max-w-xl">
+              <span class="font-label text-[11px] uppercase tracking-[0.18em] text-accent-violet">04 // Contact</span>
+              <h2 class="font-display font-bold text-3xl md:text-4xl tracking-[-0.025em] text-on-surface">
                 Let's build something <span class="font-editorial italic font-normal text-primary text-[1.12em]">real.</span>
               </h2>
+              <p class="font-body text-sm text-on-surface-variant">
+                Open to internships, hackathon teams, and project collaborations. Reach out directly at
+                <a href="mailto:luhaarvaibhav50@gmail.com" class="text-on-surface underline decoration-primary/70 underline-offset-4 hover:text-primary transition-colors">luhaarvaibhav50@gmail.com</a>
+                or connect on LinkedIn, GitHub, X, Discord, or LeetCode.
+              </p>
             </div>
-            <div class="flex flex-col md:items-end gap-1.5">
-              <div class="flex items-center gap-2">
-                <span class="inline-block w-2 h-2 rounded-full bg-success pulse-dot" aria-hidden="true"></span>
-                <span class="font-label text-[11px] uppercase tracking-[0.14em] text-success">Open to Internships &amp; Hackathons</span>
-              </div>
-              <span class="font-label text-[11px] text-on-surface-variant">IST (UTC+5:30) • Direct email or form below</span>
-            </div>
-          </div>
-
-          <!-- Platform Channels Grid (6 platforms — exact user handles kept intact) -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            <!-- Email -->
-            <div class="contact-card group flex flex-col justify-between gap-5 p-6 rounded-2xl">
-              <div class="flex items-center justify-between gap-3">
-                <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-primary/15 text-primary border border-primary/35">
-                  <svg class="icon-svg w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <rect x="2" y="4" width="20" height="16" rx="2" />
-                    <path d="m22 7-10 6L2 7" />
-                  </svg>
-                </span>
-                <button type="button" data-copy="luhaarvaibhav50@gmail.com" aria-label="Copy email address" class="copy-chip font-label text-[10px] uppercase tracking-[0.12em] px-2.5 py-1 rounded-full border border-white/20 text-on-surface-variant hover:text-on-surface hover:border-primary/60 transition-colors">
-                  Copy
-                </button>
-              </div>
-              <div class="flex flex-col gap-1">
-                <span class="font-label text-[10px] uppercase tracking-[0.14em] text-on-surface-variant">Direct Email</span>
-                <a href="mailto:luhaarvaibhav50@gmail.com" class="font-headline text-base font-semibold text-on-surface hover:text-primary transition-colors break-all">
-                  luhaarvaibhav50@gmail.com
-                </a>
-                <span class="font-body text-xs text-on-surface-variant">Best for internships, projects &amp; formal inquiries</span>
-              </div>
-            </div>
-
-            <!-- LinkedIn -->
-            <a href="https://www.linkedin.com/in/vaibhav-luhar" target="_blank" rel="noopener noreferrer" class="contact-card group flex flex-col justify-between gap-5 p-6 rounded-2xl">
-              <div class="flex items-center justify-between gap-3">
-                <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-tertiary/15 text-tertiary border border-tertiary/35">
-                  <span class="font-headline text-sm font-bold leading-none" aria-hidden="true">in</span>
-                </span>
-                <svg class="icon-svg w-4 h-4 text-on-surface-variant group-hover:text-tertiary group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <line x1="7" y1="17" x2="17" y2="7" />
-                  <polyline points="7 7 17 7 17 17" />
-                </svg>
-              </div>
-              <div class="flex flex-col gap-1">
-                <span class="font-label text-[10px] uppercase tracking-[0.14em] text-on-surface-variant">LinkedIn</span>
-                <span class="font-headline text-base font-semibold text-on-surface group-hover:text-tertiary transition-colors">in/vaibhav-luhar</span>
-                <span class="font-body text-xs text-on-surface-variant">Connect for roles, mentorship &amp; updates</span>
-              </div>
-            </a>
-
-            <!-- GitHub -->
-            <a href="https://github.com/vaibhavwarrior7" target="_blank" rel="noopener noreferrer" class="contact-card group flex flex-col justify-between gap-5 p-6 rounded-2xl">
-              <div class="flex items-center justify-between gap-3">
-                <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-white/10 text-on-surface border border-white/25">
-                  <svg class="icon-svg w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <polyline points="16 18 22 12 16 6" />
-                    <polyline points="8 6 2 12 8 18" />
-                  </svg>
-                </span>
-                <svg class="icon-svg w-4 h-4 text-on-surface-variant group-hover:text-on-surface group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <line x1="7" y1="17" x2="17" y2="7" />
-                  <polyline points="7 7 17 7 17 17" />
-                </svg>
-              </div>
-              <div class="flex flex-col gap-1">
-                <span class="font-label text-[10px] uppercase tracking-[0.14em] text-on-surface-variant">GitHub</span>
-                <span class="font-headline text-base font-semibold text-on-surface">@vaibhavwarrior7</span>
-                <span class="font-body text-xs text-on-surface-variant">Source code, coursework &amp; web repos</span>
-              </div>
-            </a>
-
-            <!-- X / Twitter -->
-            <a href="https://x.com/vaibhavwarrior7" target="_blank" rel="noopener noreferrer" class="contact-card group flex flex-col justify-between gap-5 p-6 rounded-2xl">
-              <div class="flex items-center justify-between gap-3">
-                <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-secondary/15 text-secondary border border-secondary/35">
-                  <span class="font-headline text-sm font-bold leading-none" aria-hidden="true">𝕏</span>
-                </span>
-                <svg class="icon-svg w-4 h-4 text-on-surface-variant group-hover:text-secondary group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <line x1="7" y1="17" x2="17" y2="7" />
-                  <polyline points="7 7 17 7 17 17" />
-                </svg>
-              </div>
-              <div class="flex flex-col gap-1">
-                <span class="font-label text-[10px] uppercase tracking-[0.14em] text-on-surface-variant">X (Twitter)</span>
-                <span class="font-headline text-base font-semibold text-on-surface group-hover:text-secondary transition-colors">@vaibhavwarrior7</span>
-                <span class="font-body text-xs text-on-surface-variant">Learning logs, AI notes &amp; quick DMs</span>
-              </div>
-            </a>
-
-            <!-- Discord -->
-            <div class="contact-card group flex flex-col justify-between gap-5 p-6 rounded-2xl">
-              <div class="flex items-center justify-between gap-3">
-                <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-accent-violet/15 text-accent-violet border border-accent-violet/35">
-                  <svg class="icon-svg w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
-                  </svg>
-                </span>
-                <button type="button" data-copy="vyuk_07" aria-label="Copy Discord username" class="copy-chip font-label text-[10px] uppercase tracking-[0.12em] px-2.5 py-1 rounded-full border border-white/20 text-on-surface-variant hover:text-on-surface hover:border-accent-violet/60 transition-colors">
-                  Copy
-                </button>
-              </div>
-              <div class="flex flex-col gap-1">
-                <span class="font-label text-[10px] uppercase tracking-[0.14em] text-on-surface-variant">Discord</span>
-                <span class="font-headline text-base font-semibold text-on-surface">vyuk_07</span>
-                <span class="font-body text-xs text-on-surface-variant">Hackathon teams &amp; student dev collabs</span>
-              </div>
-            </div>
-
-            <!-- LeetCode -->
-            <a href="https://leetcode.com/u/VaibhavWarrior7/" target="_blank" rel="noopener noreferrer" class="contact-card group flex flex-col justify-between gap-5 p-6 rounded-2xl">
-              <div class="flex items-center justify-between gap-3">
-                <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-success/15 text-success border border-success/35">
-                  <svg class="icon-svg w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <polyline points="4 17 10 11 4 5" />
-                    <line x1="12" y1="19" x2="20" y2="19" />
-                  </svg>
-                </span>
-                <svg class="icon-svg w-4 h-4 text-on-surface-variant group-hover:text-success group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <line x1="7" y1="17" x2="17" y2="7" />
-                  <polyline points="7 7 17 7 17 17" />
-                </svg>
-              </div>
-              <div class="flex flex-col gap-1">
-                <span class="font-label text-[10px] uppercase tracking-[0.14em] text-on-surface-variant">LeetCode</span>
-                <span class="font-headline text-base font-semibold text-on-surface group-hover:text-success transition-colors">@VaibhavWarrior7</span>
-                <span class="font-body text-xs text-on-surface-variant">DSA practice &amp; contest problem solving</span>
-              </div>
-            </a>
-          </div>
-
-          <!-- Split Panel: Web3Forms Contact Form + Workstation Visual -->
-          <div class="surface-band rounded-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
-            <!-- Web3Forms static-site form -->
-            <form
-              id="contact-form"
-              action="https://api.web3forms.com/submit"
-              method="POST"
-              class="lg:col-span-7 p-7 sm:p-8 md:p-10 flex flex-col gap-6"
-              novalidate
-            >
-              <input type="hidden" name="access_key" id="web3forms-key" value="91c9c9a4-2d37-453c-9482-4b755da1e621" />
-              <input type="hidden" name="subject" id="form-subject" value="[Internship] Portfolio Message" />
-              <input type="hidden" name="from_name" value="Vaibhav Luhar Portfolio" />
-              <input type="hidden" name="topic" id="form-topic" value="Internship" />
-
-              <!-- Honeypot spam trap (invisible to humans) -->
-              <div class="honeypot-field" aria-hidden="true">
-                <label>Leave this blank <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" /></label>
-              </div>
-
-              <div class="flex flex-col gap-1">
-                <span class="font-label text-[11px] uppercase tracking-[0.16em] text-secondary">Quick Dispatch</span>
-                <h3 class="font-display font-bold text-2xl md:text-3xl text-on-surface">Send a message</h3>
-              </div>
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <label class="flex flex-col gap-2">
-                  <span class="font-label text-[10px] uppercase tracking-[0.14em] text-on-surface-variant">Name</span>
-                  <input type="text" name="name" id="contact-name" required minlength="2" autocomplete="name" placeholder="Your name" class="form-input" />
-                </label>
-                <label class="flex flex-col gap-2">
-                  <span class="font-label text-[10px] uppercase tracking-[0.14em] text-on-surface-variant">Email</span>
-                  <input type="email" name="email" id="contact-email" required autocomplete="email" placeholder="you@example.com" class="form-input" />
-                </label>
-              </div>
-
-              <div class="flex flex-col gap-2">
-                <span class="font-label text-[10px] uppercase tracking-[0.14em] text-on-surface-variant">Topic</span>
-                <div class="flex flex-wrap gap-2" role="radiogroup" aria-label="Message topic">
-                  <button type="button" data-topic="Internship" role="radio" aria-checked="true" class="topic-pill is-active">Internship</button>
-                  <button type="button" data-topic="Recollect" role="radio" aria-checked="false" class="topic-pill">Recollect</button>
-                  <button type="button" data-topic="Hackathon Team" role="radio" aria-checked="false" class="topic-pill">Hackathon Team</button>
-                  <button type="button" data-topic="AI Collab" role="radio" aria-checked="false" class="topic-pill">AI Collab</button>
-                  <button type="button" data-topic="Say Hi" role="radio" aria-checked="false" class="topic-pill">Say Hi</button>
-                </div>
-              </div>
-
-              <label class="flex flex-col gap-2">
-                <span class="font-label text-[10px] uppercase tracking-[0.14em] text-on-surface-variant">Message</span>
-                <textarea name="message" id="contact-message" rows="4" required minlength="10" placeholder="Tell me about the idea, role, or question..." class="form-input resize-none"></textarea>
-              </label>
-
-              <div class="flex flex-col gap-3 pt-1">
-                <div class="flex flex-wrap items-center gap-3">
-                  <button type="submit" id="form-submit-btn" class="liquid-btn-accent inline-flex items-center gap-2 rounded-full px-7 py-3 font-headline text-sm font-semibold text-white">
-                    <span id="form-submit-label">Send Message</span>
-                    <svg class="icon-svg w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <line x1="22" y1="2" x2="11" y2="13" />
-                      <polygon points="22 2 15 22 11 13 2 9 22 2" />
-                    </svg>
-                  </button>
-                  <a href="#top" class="liquid-btn-glass inline-flex items-center gap-1.5 rounded-full px-5 py-3 font-headline text-xs font-medium text-on-surface">
-                    <span>Top</span>
-                    <svg class="icon-svg w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <line x1="12" y1="19" x2="12" y2="5" />
-                      <polyline points="5 12 12 5 19 12" />
-                    </svg>
-                  </a>
-                </div>
-                <p id="form-status" class="font-label text-xs min-h-[1.25rem]" role="status" aria-live="polite"></p>
-              </div>
-            </form>
-
-            <!-- Workstation Card -->
-            <div class="lg:col-span-5 relative min-h-[300px] lg:min-h-full bg-black border-t lg:border-t-0 lg:border-l border-white/15">
-              <img
-                src="images/workstation.webp"
-                width="1200"
-                height="669"
-                loading="lazy"
-                decoding="async"
-                alt="Dark minimal developer workstation desk with glowing monitors"
-                class="w-full h-full object-cover"
-              />
-              <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-transparent p-7 sm:p-8 flex flex-col justify-end gap-4">
-                <div class="flex flex-col gap-1">
-                  <span class="font-label text-[10px] uppercase tracking-[0.16em] text-secondary">Base // Study &amp; Build</span>
-                  <span class="font-headline text-xl font-bold text-on-surface">Gujarat, India</span>
-                  <span class="font-body text-xs text-on-surface-variant">Pandit Deendayal Energy University (PDEU)</span>
-                </div>
-                <div class="flex items-center justify-between pt-3 border-t border-white/20 font-label text-[11px] text-on-surface-variant">
-                  <span>Local Time</span>
-                  <span id="local-time" class="text-tertiary tabular-nums">IST • GMT+5:30</span>
-                </div>
-              </div>
+            <div class="flex flex-wrap items-center gap-3 shrink-0">
+              <a href="contact.html" class="liquid-btn-accent inline-flex items-center gap-2 rounded-full px-6 py-3 font-headline text-xs font-semibold text-white">
+                <span>Open Contact Page</span>
+                <span>→</span>
+              </a>
+              <a href="https://github.com/vaibhavwarrior7" target="_blank" rel="noopener noreferrer" class="liquid-btn-glass inline-flex items-center gap-1.5 rounded-full px-4 py-3 font-headline text-xs font-medium text-on-surface">GitHub</a>
+              <a href="https://www.linkedin.com/in/vaibhav-luhar" target="_blank" rel="noopener noreferrer" class="liquid-btn-glass inline-flex items-center gap-1.5 rounded-full px-4 py-3 font-headline text-xs font-medium text-on-surface">LinkedIn</a>
             </div>
           </div>
+        </section>
 
-        </div>
-      </section>
-
-      <!-- Open closing space -->
-      <div class="h-[18vh] md:h-[26vh]" aria-hidden="true"></div>
+      </div>
 
     </main>
 
-    <!-- Clean Single-Row Liquid Glass Footer -->
-    <footer class="liquid-footer border-t border-white/15">
+    <footer class="site-footer">
       <div class="max-w-[1440px] mx-auto px-5 sm:px-6 md:px-10 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
         <span class="font-body text-xs text-on-surface-variant">
           © 2026 Vaibhav Luhar — Computer Engineering Student, PDEU.
