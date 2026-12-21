@@ -79,7 +79,8 @@
         return;
       }
 
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      // Allow up to 3x DPR on mobile so 1080p/AMOLED phones render native sharp pixels
+      const dpr = Math.min(window.devicePixelRatio || 1, 3);
       viewWidth = newWidth;
       viewHeight = newHeight;
       canvas.width = Math.round(viewWidth * dpr);
