@@ -46,7 +46,7 @@
     const isMobileDevice =
       window.innerWidth <= 768 ||
       window.matchMedia("(hover: none) and (pointer: coarse)").matches;
-    const FRAME_STRIDE = isMobileDevice ? 2 : 1;
+    const FRAME_STRIDE = 1;
     const LERP_FACTOR = isMobileDevice ? 0.20 : 0.12;
     const STOP_EPSILON = 0.0005;
 
@@ -79,12 +79,14 @@
         return;
       }
 
-      const dpr = isMobileDevice ? 1 : Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
       viewWidth = newWidth;
       viewHeight = newHeight;
       canvas.width = Math.round(viewWidth * dpr);
       canvas.height = Math.round(viewHeight * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = "high";
       lastDrawnIndex = -1;
       renderFrame(progressToIndex(currentProgress));
     }
