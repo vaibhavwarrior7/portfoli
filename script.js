@@ -421,7 +421,7 @@
       if (!accessKey || accessKey === "YOUR_WEB3FORMS_ACCESS_KEY") {
         formStatus.style.color = "#FF9868";
         formStatus.textContent =
-          "Form key not configured yet. You can email luhaarvaibhav50@gmail.com directly.";
+          "Form key not configured yet. You can email luharvaibhav50@gmail.com directly.";
         return;
       }
 
@@ -452,7 +452,7 @@
       } catch {
         formStatus.style.color = "#FF5C72";
         formStatus.textContent =
-          "Could not send right now. Please try again or email luhaarvaibhav50@gmail.com directly.";
+          "Could not send right now. Please try again or email luharvaibhav50@gmail.com directly.";
       } finally {
         if (formSubmitBtn) formSubmitBtn.disabled = false;
         if (formSubmitLabel) formSubmitLabel.textContent = "Send Message";
